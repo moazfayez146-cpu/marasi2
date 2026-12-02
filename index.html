@@ -1,0 +1,3408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff5a00">
+<title>marasi | اطلب أكلك لحد باب البيت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root {
+  --primary: #ff5a00;
+  --primary-d: #e04e00;
+  --primary-l: #fff1e8;
+  --dark: #1f1f1f;
+  --gray: #6b7280;
+  --line: #ececec;
+  --bg: #f6f6f7;
+  --card: #ffffff;
+  --green: #16a34a;
+  --amber: #d97706;
+  --blue: #2563eb;
+  --red: #dc2626;
+  --radius: 16px;
+  --shadow: 0 4px 16px rgba(0,0,0,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  padding-bottom: 84px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ===== Header ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 0;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
+}
+
+.header .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  flex-shrink: 0;
+}
+
+.logo span {
+  background: #fff;
+  color: var(--primary);
+  padding: 0 8px;
+  border-radius: 8px;
+  margin-inline-start: 4px;
+}
+
+.location-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 30px;
+  flex: 1;
+  max-width: 285px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: background .2s;
+}
+
+.location-pill:hover {
+  background: rgba(255,255,255,.3);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.admin-top-btn {
+  background: rgba(31,31,31,.24);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,.35);
+  transition: .2s;
+}
+
+.admin-top-btn:hover {
+  background: rgba(31,31,31,.4);
+}
+
+.cart-btn {
+  position: relative;
+  background: #fff;
+  color: var(--primary);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 19px;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+
+.cart-count {
+  position: absolute;
+  top: -4px;
+  inset-inline-start: -4px;
+  background: var(--dark);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+}
+
+.search {
+  margin-top: 10px;
+  position: relative;
+}
+
+.search input {
+  width: 100%;
+  padding: 11px 44px 11px 16px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: #fff;
+  color: var(--dark);
+}
+
+.search i {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  color: var(--gray);
+}
+
+/* ===== Closed Banner ===== */
+.closed-alert {
+  margin-top: 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.closed-alert.show {
+  display: flex;
+}
+
+/* ===== Hero / Offers slider ===== */
+.hero {
+  margin-top: 16px;
+}
+
+.slider {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.slider::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 88%;
+  max-width: 520px;
+  scroll-snap-align: center;
+  border-radius: var(--radius);
+  padding: 22px;
+  color: #fff;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide h2 {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  position: relative;
+  z-index: 2;
+}
+
+.slide p {
+  font-size: 13.5px;
+  opacity: .96;
+  margin: 6px 0 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.slide .tag {
+  align-self: flex-start;
+  background: #fff;
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.slide .offer-photo {
+  position: absolute;
+  inset-inline-end: -12px;
+  bottom: -12px;
+  width: 138px;
+  height: 138px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.45);
+  box-shadow: 0 10px 24px rgba(0,0,0,.28);
+  opacity: .95;
+}
+
+.s1 { background: linear-gradient(135deg, #ff5a00, #ff9a3c); }
+.s2 { background: linear-gradient(135deg, #16a34a, #4ade80); }
+.s3 { background: linear-gradient(135deg, #7c3aed, #c084fc); }
+
+/* ===== Info strip ===== */
+.info {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.info::-webkit-scrollbar {
+  display: none;
+}
+
+.info div, .info button {
+  flex: 1 0 auto;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+  color: var(--dark);
+}
+
+/* ===== Active Order Tracker Banner & Step Progress ===== */
+.live-order-banner {
+  margin-top: 14px;
+  background: #fff;
+  border-right: 5px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.live-order-banner.show {
+  display: flex;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.step-item {
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 6px 8px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gray);
+  border: 1px solid transparent;
+}
+
+.step-item.done {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.step-item.current {
+  background: var(--primary-l);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ===== Categories ===== */
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 22px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-title small {
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.cats {
+  position: sticky;
+  top: 114px;
+  z-index: 40;
+  background: var(--bg);
+  padding: 10px 0;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cats::-webkit-scrollbar {
+  display: none;
+}
+
+.cat {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 30px;
+  background: var(--card);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--dark);
+  border: 1.5px solid var(--line);
+  transition: .2s;
+}
+
+.cat.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ===== Menu grid & real food photo cards ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  overflow: hidden;
+  transition: transform .2s, opacity .2s;
+  position: relative;
+}
+
+.card:active {
+  transform: scale(.985);
+}
+
+.card.unavailable {
+  opacity: .68;
+}
+
+.card-img {
+  flex: 0 0 124px;
+  min-height: 130px;
+  background: var(--primary-l);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.card:hover .card-img img {
+  transform: scale(1.05);
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+.badge.soldout {
+  background: #374151;
+}
+
+.card-body {
+  flex: 1;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.card-body h3 {
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.card-body p {
+  font-size: 12px;
+  color: var(--gray);
+  margin: 2px 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rating {
+  font-size: 12px;
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.price del {
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 400;
+  margin-inline-start: 5px;
+}
+
+.add-btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: .2s;
+  flex-shrink: 0;
+}
+
+.add-btn:hover:not(:disabled) {
+  background: var(--primary-d);
+}
+
+.add-btn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary-l);
+  border-radius: 30px;
+  padding: 2px;
+}
+
+.qty button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.qty span {
+  min-width: 16px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* ===== Cart drawer ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.52);
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  z-index: 90;
+}
+
+.overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(440px, 100%);
+  background: #fff;
+  z-index: 100;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform .3s, visibility .3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer.show {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.drawer-head {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+}
+
+.drawer-head h3 {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.close {
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--dark);
+  display: grid;
+  place-items: center;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.cart-item .thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--primary-l);
+}
+
+.cart-item .meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item .meta b {
+  display: block;
+  font-size: 14px;
+}
+
+.cart-item .meta .addons-txt {
+  display: block;
+  font-size: 11.5px;
+  color: var(--gray);
+  margin: 2px 0;
+}
+
+.cart-item .meta small {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.empty {
+  text-align: center;
+  color: var(--gray);
+  padding: 46px 16px;
+  font-size: 15px;
+}
+
+.empty div {
+  font-size: 56px;
+  margin-bottom: 6px;
+}
+
+.drawer-foot {
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+}
+
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--gray);
+  margin-bottom: 5px;
+}
+
+.sum-row.total {
+  color: var(--dark);
+  font-size: 18px;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  transition: .2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--primary-d);
+}
+
+.btn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+.btn.green {
+  background: var(--green);
+}
+
+.btn.green:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.btn.secondary {
+  background: var(--bg);
+  color: var(--dark);
+  border: 1px solid var(--line);
+}
+
+.btn.secondary:hover:not(:disabled) {
+  background: #e5e7eb;
+}
+
+.btn.sm {
+  width: auto;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  border-radius: 10px;
+}
+
+/* ===== Modals ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-box {
+  background: #fff;
+  width: min(580px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 24px 24px 0 0;
+  padding: 20px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  animation: up .28s ease-out;
+  position: relative;
+  z-index: 2;
+}
+
+.modal-box.wide {
+  width: min(980px, 100%);
+}
+
+@keyframes up {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.field {
+  margin-bottom: 13px;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 5px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: #fafafa;
+  color: var(--dark);
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--primary);
+  background: #fff;
+}
+
+.pay {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pay label {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pay input {
+  display: none;
+}
+
+.pay label:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-l);
+  color: var(--primary);
+}
+
+/* ===== Admin Tabs & Status Badges ===== */
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.admin-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-tab {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--bg);
+  color: var(--dark);
+}
+
+.admin-tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.st-جديد { background: #fef3c7; color: #92400e; }
+.st-قيد_التحضير { background: #dbeafe; color: #1e40af; }
+.st-خرج_للتوصيل { background: #ffedd5; color: #9a3412; }
+.st-مكتمل { background: #dcfce7; color: #166534; }
+.st-ملغي { background: #fee2e2; color: #991b1b; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.kpi-card {
+  background: #fafafa;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+/* ===== Footer & bottom nav ===== */
+.footer {
+  margin-top: 40px;
+  background: var(--dark);
+  color: #ddd;
+  padding: 28px 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.footer .logo {
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  background: #fff;
+  display: flex;
+  justify-content: space-around;
+  z-index: 60;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+  padding: 8px 0;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-nav a,
+.bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gray);
+  text-decoration: none;
+  gap: 2px;
+}
+
+.bottom-nav a span,
+.bottom-nav button span {
+  font-size: 21px;
+}
+
+.bottom-nav a.active {
+  color: var(--primary);
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  bottom: 88px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--dark);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 13.5px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  z-index: 200;
+  max-width: 92vw;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #receiptPrintArea, #receiptPrintArea * { visibility: visible; }
+  #receiptPrintArea {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    padding: 20px;
+    z-index: 9999;
+  }
+}
+
+@media (min-width: 768px) {
+  .slide {
+    flex-basis: calc(33.333% - 8px);
+  }
+  .modal {
+    align-items: center;
+    padding: 16px;
+  }
+  .modal-box {
+    border-radius: 24px;
+  }
+  .bottom-nav {
+    display: none;
+  }
+  body {
+    padding-bottom: 16px;
+  }
+  .toast {
+    bottom: 24px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="container">
+    <div class="row">
+      <div class="logo" id="brandLogo">ma<span>rasi</span></div>
+
+      <button class="location-pill" id="zonePickerBtn" type="button" title="اختر منطقة التوصيل">
+        <span>📍</span>
+        <span id="headerLocationText">جاري تحميل المناطق...</span>
+      </button>
+
+      <div class="header-actions">
+        <button class="admin-top-btn" id="openAdminBtn" type="button">
+          <span>⚙️</span>
+          <span>لوحة الإدارة</span>
+        </button>
+        <button class="cart-btn" id="cartBtn" type="button" aria-label="السلة">
+          🛒<span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search">
+      <input type="search" id="searchInput" placeholder="ابحث عن وجبة أو مشروب (برجر، شاورما، بيتزا، كنافة)...">
+      <i>🔍</i>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Restaurant Closed Banner -->
+  <section class="closed-alert" id="closedStoreBanner">
+    <div>🔒 المطعم مغلق حالياً لاستقبال الطلبات. يمكنك تصفح المنيو أو مراجعة سجل طلباتك.</div>
+    <span id="storeHoursBadge" class="text-xs bg-white px-2.5 py-1 rounded-full"></span>
+  </section>
+
+  <!-- Hero / Offers -->
+  <section class="hero" id="home">
+    <div class="slider">
+      <div class="slide s1">
+        <h2>خصم 30% على أول طلب 🎉</h2>
+        <p>استخدم كود: MARASI30 أو نقاط الولاء</p>
+        <span class="tag">اطلب الآن</span>
+        <img class="offer-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" alt="برجر">
+      </div>
+      <div class="slide s2">
+        <h2>توصيل مجاني<br>فوق الحد المحدد 🛵</h2>
+        <p id="heroFreeDeliveryText">أسرع توصيل لحد باب البيت</p>
+        <span class="tag">توصيل ذكي</span>
+        <img class="offer-photo" src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=80" alt="شاورما">
+      </div>
+      <div class="slide s3">
+        <h2>نقاط ولاء ومكافآت ⭐<br>مع كل طلب</h2>
+        <p id="loyaltyHeroText">اجمع النقاط واستبدلها بخصم فوري</p>
+        <span class="tag">برنامج الولاء</span>
+        <img class="offer-photo" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80" alt="بيتزا">
+      </div>
+    </div>
+  </section>
+
+  <!-- Info strip -->
+  <div class="info">
+    <div>⏱️ التوصيل 25-35 دقيقة</div>
+    <div>💳 كاش / فيزا / محفظة</div>
+    <button type="button" id="openLoyaltyOrdersBtn">⭐ نقاطي وطلباتي (<span id="loyaltyPointsBadge">0</span> ن)</button>
+    <div id="dbStatusBadge">🔄 مزامنة مباشرة</div>
+  </div>
+
+  <!-- Live Customer Order Tracker Banner -->
+  <section class="live-order-banner" id="liveOrderBanner">
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-extrabold text-sm">📦 تتبع طلبك المباشر:</span>
+          <strong id="trackedOrderCode" class="text-[#ff5a00]">#---</strong>
+          <span id="trackedOrderStatus" class="status-badge st-جديد">جديد</span>
+        </div>
+        <p id="trackedOrderSummary" class="text-xs text-gray-600 mt-1"></p>
+        <p id="trackedOrderCancelReason" class="text-xs text-red-600 font-bold mt-1" style="display:none"></p>
+      </div>
+      <button type="button" class="btn sm secondary" id="openMyOrdersBtn">سجل طلباتي وإعادة الطلب</button>
+    </div>
+
+    <div class="stepper" id="customerOrderStepper">
+      <div class="step-item" data-step="جديد">1. تم الاستلام</div>
+      <div class="step-item" data-step="قيد التحضير">2. قيد التحضير</div>
+      <div class="step-item" data-step="خرج للتوصيل">3. خرج للتوصيل</div>
+      <div class="step-item" data-step="مكتمل">4. تم التوصيل</div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <div class="cats" id="cats">
+    <button class="cat active" data-cat="all" type="button">🍽️ الكل</button>
+    <button class="cat" data-cat="burger" type="button">🍔 برجر</button>
+    <button class="cat" data-cat="shawarma" type="button">🌯 شاورما</button>
+    <button class="cat" data-cat="pizza" type="button">🍕 بيتزا</button>
+    <button class="cat" data-cat="grill" type="button">🍗 مشويات</button>
+    <button class="cat" data-cat="dessert" type="button">🍰 حلويات</button>
+    <button class="cat" data-cat="drinks" type="button">🥤 مشروبات</button>
+  </div>
+
+  <!-- Menu Section -->
+  <section id="menuSection">
+    <div class="section-title">
+      <span id="menuTitle">🔥 قائمة الطعام</span>
+      <small id="menuCount"></small>
+    </div>
+
+    <div class="grid" id="menu"></div>
+
+    <div class="empty" id="noResults" style="display:none">
+      <div>😕</div>
+      مفيش نتائج مطابقة، جرّب كلمة تانية أو غيّر التصنيف
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="logo" id="footerLogo">ma<span>rasi</span></div>
+    <p id="footerTagline">أحلى أكل لحد باب بيتك 🛵</p>
+    <p class="mt-2" id="footerContactLine">📞 01063440434 &nbsp;|&nbsp; 🕘 يومياً من 11 ص حتى 2 ص</p>
+    <p class="mt-2 text-xs opacity-70">© 2026 marasi. جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<!-- Bottom navigation (Mobile) -->
+<nav class="bottom-nav">
+  <a href="#home" class="active"><span>🏠</span>الرئيسية</a>
+  <a href="#menuSection"><span>🍽️</span>المنيو</a>
+  <button type="button" id="navCart"><span>🛒</span>السلة</button>
+  <button type="button" id="navAdmin"><span>⚙️</span>الإدارة</button>
+</nav>
+
+<!-- Main Backdrop -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Meal Customization Modal -->
+<div class="modal" id="customizeModal">
+  <div class="overlay show" id="customizeBackdrop" style="z-index:1"></div>
+  <div class="modal-box">
+    <div class="drawer-head" style="padding:0 0 12px">
+      <div>
+        <h3 id="custItemName">تخصيص الوجبة</h3>
+        <p id="custItemDesc" class="text-xs text-gray-500"></p>
+      </div>
+      <button class="close" id="closeCustomizeModal" type="button" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="field">
+      <label>اختر الحجم</label>
+      <div id="custSizesList" class="space-y-2"></div>
+    </div>
+
+    <div class="field">
+      <label>إضافات ومقبلات اختيارية</label>
+      <div id="custAddonsList" class="space-y-2"></div>
+    </div>
+
+    <div class="field">
+      <label for="custSpecialNotes">تعليمات خاصة للشيف (اختياري)</label>
+      <input id="custSpecialNotes" type="text" placeholder="مثال: بدون صوص حار، زيادة جبنة...">
+    </div>
+
+    <div class="flex items-center justify-between gap-3 pt-2 border-t border-[#ececec]">
+      <div>
+        <div class="text-xs text-gray-500">سعر الوجبة المخصصة</div>
+        <div id="custCalculatedPrice" class="text-lg font-extrabold text-[#ff5a00]">0 ج.م</div>
+      </div>
+      <button type="button" class="btn" style="width:auto;padding:12px 22px" id="addCustomizedToCartBtn">
+        أضف إلى السلة
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<aside class="drawer" id="drawer" aria-label="سلة المشتريات">
+  <div class="drawer-head">
+    <h3>🛒 سلتك</h3>
+    <button class="close" id="closeCart" type="button" aria-label="إغلاق">×</button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="mb-2">
+      <label for="drawerZoneSelect" class="block text-xs font-bold text-gray-600 mb-1">منطقة التوصيل</label>
+      <select id="drawerZoneSelect" class="w-full p-2.5 rounded-xl border border-[#ececec] bg-[#fafafa] text-sm font-bold"></select>
+    </div>
+    <div class="sum-row"><span>المجموع الفرعي</span><span id="subTotal">0 ج.م</span></div>
+    <div class="sum-row"><span>رسوم التوصيل</span><span id="deliveryFee">0 ج.م</span></div>
+    <div class="sum-row" id="discountRow" style="display:none;color:var(--green)">
+      <span>خصم الكود</span><span id="discountVal">0 ج.م</span>
+    </div>
+    <div class="sum-row" id="loyaltyDiscountRow" style="display:none;color:var(--blue)">
+      <span>خصم نقاط الولاء</span><span id="loyaltyDiscountVal">0 ج.م</span>
+    </div>
+    <div class="sum-row total"><span>الإجمالي</span><span id="grandTotal">0 ج.م</span></div>
+    <button class="btn" id="checkoutBtn" type="button" disabled>إتمام الطلب</button>
+  </div>
+</aside>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkoutModal">
+  <div class="overlay show" id="checkoutBackdrop" style="z-index:1"></div>
+  <div class="modal-box">
+    <div class="drawer-head" style="padding:0 0 14px">
+      <h3>📋 بيانات التوصيل والدفع</h3>
+      <button class="close" id="closeCheckoutModal" type="button" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="field">
+      <label for="cZone">منطقة التوصيل الذكية</label>
+      <div class="flex gap-2 items-center">
+        <select id="cZone" style="flex:1"></select>
+        <button type="button" class="btn secondary sm" id="detectGpsBtn" title="تحديد موقعي تلقائياً">
+          📡 موقعي
+        </button>
+      </div>
+      <p id="zoneHintText" class="text-xs text-gray-500 mt-1"></p>
+    </div>
+
+    <div class="field">
+      <label for="cName">الاسم الكامل</label>
+      <input id="cName" type="text" placeholder="اكتب اسمك" autocomplete="name">
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="field mb-0">
+        <label for="cPhone">رقم الموبايل</label>
+        <input id="cPhone" type="tel" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="numeric">
+      </div>
+      <div class="field mb-0">
+        <label for="cBuilding">العمارة / الدور / الشقة</label>
+        <input id="cBuilding" type="text" placeholder="عمارة 12، الدور 4، شقة 7">
+      </div>
+    </div>
+
+    <div class="field mt-3">
+      <label for="cAddress">الشارع والعنوان التفصيلي</label>
+      <textarea id="cAddress" rows="2" placeholder="اسم الشارع، أقرب معلم أو علامة مميزة"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="cNotes">ملاحظات للمندوب أو المطبخ (اختياري)</label>
+      <input id="cNotes" type="text" placeholder="مثال: اتصل عند الوصول">
+    </div>
+
+    <div class="field">
+      <label for="cPromo">كود الخصم</label>
+      <div class="flex gap-2">
+        <input id="cPromo" type="text" placeholder="MARASI30 أو FIXED25" style="flex:1;text-transform:uppercase">
+        <button class="btn sm" id="applyPromo" type="button">تطبيق</button>
+      </div>
+      <p id="promoFeedback" class="text-xs mt-1 font-bold"></p>
+    </div>
+
+    <div class="field bg-[#f8fafc] border border-[#e2e8f0] rounded-2xl p-3">
+      <label class="flex items-center justify-between cursor-pointer mb-0">
+        <span class="text-xs font-extrabold">⭐ استخدام نقاط الولاء (رصيدك: <span id="checkoutLoyaltyAvail">0</span> نقطة)</span>
+        <input type="checkbox" id="useLoyaltyCheckbox" class="w-4 h-4 accent-[#2563eb]">
+      </label>
+      <p id="loyaltyRedeemInfo" class="text-[11.5px] text-gray-500 mt-1"></p>
+    </div>
+
+    <div class="field">
+      <label>طريقة الدفع</label>
+      <div class="pay">
+        <label><input type="radio" name="pay" value="كاش عند الاستلام" checked><span>💵 كاش</span></label>
+        <label><input type="radio" name="pay" value="فيزا عند الاستلام"><span>💳 فيزا</span></label>
+        <label><input type="radio" name="pay" value="محفظة إلكترونية"><span>📱 محفظة</span></label>
+      </div>
+    </div>
+
+    <div class="bg-[#fff1e8] rounded-2xl p-3 mb-3 text-sm">
+      <div class="flex justify-between"><span>المجموع الفرعي:</span><strong id="mSubTotal">0 ج.م</strong></div>
+      <div class="flex justify-between"><span>التوصيل:</span><strong id="mDeliveryFee">0 ج.م</strong></div>
+      <div class="flex justify-between text-[#16a34a]" id="mDiscountWrap" style="display:none">
+        <span>خصم الكود:</span><strong id="mDiscountVal">0 ج.م</strong>
+      </div>
+      <div class="flex justify-between text-[#2563eb]" id="mLoyaltyWrap" style="display:none">
+        <span>خصم النقاط:</span><strong id="mLoyaltyVal">0 ج.م</strong>
+      </div>
+      <div class="flex justify-between text-base font-extrabold text-[#1f1f1f] border-t border-orange-200 pt-2 mt-2">
+        <span>الإجمالي المستحق:</span><span id="modalTotal" class="text-[#ff5a00]">0 ج.م</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <button class="btn green" id="confirmDbOrderBtn" type="button">✅ تأكيد وتسجيل الطلب فوراً</button>
+      <button class="btn secondary" id="sendWhatsappDirectBtn" type="button">💬 إرسال تفاصيل الطلب عبر واتساب</button>
+    </div>
+  </div>
+</div>
+
+<!-- Customer My Orders & Reorder Modal -->
+<div class="modal" id="myOrdersModal">
+  <div class="overlay show" id="myOrdersBackdrop" style="z-index:1"></div>
+  <div class="modal-box">
+    <div class="drawer-head" style="padding:0 0 14px">
+      <div>
+        <h3>🧾 طلباتي ونقاط الولاء</h3>
+        <p class="text-xs text-gray-500">رصيد نقاطك الحالي: <strong id="modalLoyaltyBalance" class="text-[#2563eb]">0</strong> نقطة</p>
+      </div>
+      <button class="close" id="closeMyOrdersModal" type="button" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="flex gap-2 mb-3">
+      <input type="tel" id="lookupPhoneInput" placeholder="ابحث برقم موبايلك لعرض طلباتك..." inputmode="numeric" class="flex-1 p-2.5 rounded-xl border border-[#ececec] bg-[#fafafa] text-sm">
+      <button type="button" class="btn sm" id="lookupPhoneBtn">بحث</button>
+    </div>
+
+    <div id="myOrdersList" class="space-y-3 py-1"></div>
+  </div>
+</div>
+
+<!-- Admin Login / Panel Modal -->
+<div class="modal" id="adminModal">
+  <div class="overlay show" id="adminBackdrop" style="z-index:1"></div>
+  <div class="modal-box wide">
+    <div class="drawer-head" style="padding:0 0 14px">
+      <div>
+        <h3>⚙️ لوحة تحكم مطعم marasi</h3>
+        <p class="text-xs text-gray-500">المطبخ الحي، إدارة المنيو والإضافات، المناطق والأكواد، التقارير، والإعدادات</p>
+      </div>
+      <button class="close" id="closeAdminModal" type="button" aria-label="إغلاق">×</button>
+    </div>
+
+    <!-- PIN Gate (Zero PIN leak on login UI) -->
+    <div id="adminLoginBox" class="py-6 max-w-sm mx-auto text-center">
+      <div class="text-4xl mb-2">🔐</div>
+      <h4 class="font-extrabold text-lg mb-1">دخول إدارة المطعم</h4>
+      <p class="text-xs text-gray-500 mb-4">أدخل رمز PIN الإداري</p>
+      <div class="field">
+        <input id="adminPinInput" type="password" inputmode="numeric" maxlength="10" placeholder="••••" class="text-center tracking-widest font-extrabold text-lg">
+      </div>
+      <button type="button" class="btn" id="adminLoginSubmitBtn">دخول إلى اللوحة</button>
+    </div>
+
+    <!-- Authenticated Admin Workspace -->
+    <div id="adminWorkspace" style="display:none">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+        <div class="admin-tabs mb-0 border-none pb-0" id="adminTabs">
+          <button type="button" class="admin-tab active" data-tab="orders">📦 المطبخ والطلبات (<span id="adminOrdersCount">0</span>)</button>
+          <button type="button" class="admin-tab" data-tab="menu">🍽️ المنيو والإضافات</button>
+          <button type="button" class="admin-tab" data-tab="zones">📍 المناطق والأكواد</button>
+          <button type="button" class="admin-tab" data-tab="analytics">📊 التقارير والتحليلات</button>
+          <button type="button" class="admin-tab" data-tab="settings">🛠️ إعدادات المطعم</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn sm secondary" id="toggleSoundAlertBtn">🔔 تنبيه الصوت: مفعل</button>
+          <button type="button" class="btn sm secondary" id="adminLockBtn">🔒 قفل</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Live Kitchen / Orders Board -->
+      <div id="adminTab-orders" class="admin-panel space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap bg-[#fafafa] p-3 rounded-2xl border border-[#ececec]">
+          <div class="flex items-center gap-1.5 flex-wrap" id="orderFilterBar">
+            <button type="button" class="btn sm" data-order-filter="all">الكل</button>
+            <button type="button" class="btn sm secondary" data-order-filter="جديد">جديد</button>
+            <button type="button" class="btn sm secondary" data-order-filter="قيد التحضير">قيد التحضير</button>
+            <button type="button" class="btn sm secondary" data-order-filter="خرج للتوصيل">خرج للتوصيل</button>
+            <button type="button" class="btn sm secondary" data-order-filter="مكتمل">مكتمل</button>
+            <button type="button" class="btn sm secondary" data-order-filter="ملغي">ملغي</button>
+          </div>
+          <input type="search" id="adminOrderSearch" placeholder="بحث برقم الطلب أو الموبايل..." class="p-2 rounded-xl border border-[#ececec] bg-white text-xs font-bold w-full sm:w-56">
+        </div>
+        <div id="adminOrdersList" class="space-y-3"></div>
+      </div>
+
+      <!-- Tab 2: Menu & Add-ons Manager -->
+      <div id="adminTab-menu" class="admin-panel" style="display:none">
+        <form id="menuItemForm" class="bg-[#fafafa] border border-[#ececec] rounded-2xl p-4 mb-4">
+          <div class="flex items-center justify-between mb-3">
+            <h4 id="menuFormTitle" class="font-extrabold text-base">➕ إضافة صنف جديد للمنيو</h4>
+            <button type="button" class="text-xs font-bold text-[#ff5a00]" id="resetMenuFormBtn" style="display:none">إلغاء التعديل</button>
+          </div>
+          <input type="hidden" id="editMenuId">
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="field mb-0">
+              <label for="mName">اسم الصنف</label>
+              <input id="mName" type="text" required placeholder="مثال: برجر مدخن">
+            </div>
+            <div class="field mb-0">
+              <label for="mCat">التصنيف</label>
+              <select id="mCat">
+                <option value="burger">🍔 برجر</option>
+                <option value="shawarma">🌯 شاورما</option>
+                <option value="pizza">🍕 بيتزا</option>
+                <option value="grill">🍗 مشويات</option>
+                <option value="dessert">🍰 حلويات</option>
+                <option value="drinks">🥤 مشروبات</option>
+              </select>
+            </div>
+            <div class="field mb-0">
+              <label for="mBadge">شارة مميزة (اختياري)</label>
+              <input id="mBadge" type="text" placeholder="الأكثر طلباً / خصم / جديد">
+            </div>
+            <div class="field mb-0">
+              <label for="mPrice">السعر الأساسي (ج.م)</label>
+              <input id="mPrice" type="number" min="1" step="1" required placeholder="95">
+            </div>
+            <div class="field mb-0">
+              <label for="mOldPrice">السعر قبل الخصم (اختياري)</label>
+              <input id="mOldPrice" type="number" min="0" step="1" placeholder="115">
+            </div>
+            <div class="field mb-0">
+              <label for="mRate">التقييم</label>
+              <input id="mRate" type="number" min="1" max="5" step="0.1" value="4.8">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+            <div class="field mb-0">
+              <label for="mSizes">الأحجام (الاسم:السعر الإضافي مفصولة بفاصلة)</label>
+              <input id="mSizes" type="text" placeholder="عادي:0, وسط:+15, كبير:+30">
+            </div>
+            <div class="field mb-0">
+              <label for="mAddons">الإضافات الاختيارية (الاسم:+السعر مفصولة بفاصلة)</label>
+              <input id="mAddons" type="text" placeholder="جبنة إضافية:+12, صوص شيدر:+10, بطاطس:+20">
+            </div>
+          </div>
+
+          <div class="field mt-3 mb-3">
+            <label for="mImg">رابط صورة الصنف</label>
+            <input id="mImg" type="url" placeholder="https://images.unsplash.com/...">
+          </div>
+
+          <div class="field mb-3">
+            <label for="mDesc">الوصف والمكونات</label>
+            <input id="mDesc" type="text" required placeholder="وصف مختصر وواضح للصنف">
+          </div>
+
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <label class="flex items-center gap-2 text-sm font-bold cursor-pointer">
+              <input type="checkbox" id="mAvailable" checked class="w-4 h-4 accent-[#ff5a00]">
+              <span>متاح في المخزون / للطلب الآن</span>
+            </label>
+            <button type="submit" class="btn sm" id="saveMenuItemBtn">حفظ الصنف</button>
+          </div>
+        </form>
+
+        <div id="adminMenuList" class="space-y-2"></div>
+      </div>
+
+      <!-- Tab 3: Delivery Zones & Promo Codes -->
+      <div id="adminTab-zones" class="admin-panel space-y-6" style="display:none">
+        <div>
+          <form id="zoneForm" class="bg-[#fafafa] border border-[#ececec] rounded-2xl p-4 mb-3">
+            <h4 class="font-extrabold text-base mb-3">📍 إضافة منطقة توصيل جديدة</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="field mb-0">
+                <label for="zName">اسم المنطقة / الحي</label>
+                <input id="zName" type="text" required placeholder="مثال: مدينة بدر">
+              </div>
+              <div class="field mb-0">
+                <label for="zFee">رسوم التوصيل (ج.م)</label>
+                <input id="zFee" type="number" min="0" required placeholder="20">
+              </div>
+              <div class="field mb-0">
+                <label for="zFreeFrom">توصيل مجاني من (ج.م)</label>
+                <input id="zFreeFrom" type="number" min="0" required placeholder="250">
+              </div>
+            </div>
+            <button type="submit" class="btn sm mt-3">إضافة المنطقة</button>
+          </form>
+          <div id="adminZonesList" class="space-y-2"></div>
+        </div>
+
+        <div class="pt-4 border-t border-[#ececec]">
+          <form id="promoForm" class="bg-[#fafafa] border border-[#ececec] rounded-2xl p-4 mb-3">
+            <h4 class="font-extrabold text-base mb-3">🎟️ إضافة كود خصم (نسبة أو مبلغ ثابت)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div class="field mb-0">
+                <label for="pCode">رمز الكود</label>
+                <input id="pCode" type="text" required placeholder="FIXED25" style="text-transform:uppercase">
+              </div>
+              <div class="field mb-0">
+                <label for="pType">نوع الخصم</label>
+                <select id="pType">
+                  <option value="percent">نسبة مئوية (%)</option>
+                  <option value="fixed">مبلغ ثابت (ج.م)</option>
+                </select>
+              </div>
+              <div class="field mb-0">
+                <label for="pValue">قيمة الخصم</label>
+                <input id="pValue" type="number" min="1" required placeholder="25">
+              </div>
+              <div class="field mb-0">
+                <label for="pMinOrder">الحد الأدنى للطلب (ج.م)</label>
+                <input id="pMinOrder" type="number" min="0" value="0">
+              </div>
+            </div>
+            <button type="submit" class="btn sm mt-3">إضافة كود الخصم</button>
+          </form>
+          <div id="adminPromosList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Analytics & Reports -->
+      <div id="adminTab-analytics" class="admin-panel" style="display:none">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <h4 class="font-extrabold text-base">📊 مؤشرات الأداء والمبيعات</h4>
+          <button type="button" class="btn sm secondary" id="exportOrdersCsvBtn">📥 تصدير الطلبات CSV</button>
+        </div>
+        <div class="kpi-grid" id="analyticsKpis"></div>
+        <div class="bg-[#fafafa] border border-[#ececec] rounded-2xl p-4">
+          <h5 class="font-extrabold text-sm mb-2">🏆 الأصناف الأكثر مبيعاً</h5>
+          <div id="topSellingList" class="space-y-2 text-sm"></div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Restaurant Settings -->
+      <div id="adminTab-settings" class="admin-panel" style="display:none">
+        <form id="settingsForm" class="bg-[#fafafa] border border-[#ececec] rounded-2xl p-4 space-y-3">
+          <h4 class="font-extrabold text-base">🛠️ إعدادات المطعم والولاء والأمان</h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="field mb-0">
+              <label for="sStoreName">اسم المطعم</label>
+              <input id="sStoreName" type="text" required>
+            </div>
+            <div class="field mb-0">
+              <label for="sWhatsapp">رقم واتساب استقبال الطلبات (بالصيغة الدولية)</label>
+              <input id="sWhatsapp" type="text" required placeholder="201063440434">
+            </div>
+            <div class="field mb-0">
+              <label for="sHours">مواعيد العمل</label>
+              <input id="sHours" type="text" placeholder="يومياً من 11 ص حتى 2 ص">
+            </div>
+            <div class="field mb-0">
+              <label for="sPointsPer100">نقاط الولاء المكتسبة لكل 100 ج.م</label>
+              <input id="sPointsPer100" type="number" min="0" max="200" value="10">
+            </div>
+            <div class="field mb-0">
+              <label for="sPointValue">قيمة النقطة الواحدة عند الاستبدال (ج.م)</label>
+              <input id="sPointValue" type="number" min="0" step="0.5" value="0.5">
+            </div>
+            <div class="field mb-0">
+              <label for="sNewPin">تغيير رمز PIN الإداري (اتركه فارغاً للإبقاء على الحالي)</label>
+              <input id="sNewPin" type="password" inputmode="numeric" maxlength="10" placeholder="••••">
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 text-sm font-bold cursor-pointer pt-1">
+            <input type="checkbox" id="sIsOpen" checked class="w-4 h-4 accent-[#16a34a]">
+            <span>المطعم مفتوح ويستقبل الطلبات حالياً</span>
+          </label>
+
+          <button type="submit" class="btn sm">حفظ الإعدادات</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Printable Receipt Area -->
+<div id="receiptPrintArea" style="display:none"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
+  onSnapshot, collection
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+/* =========================================================================
+   1. البيانات الافتراضية وإعدادات النظام
+   ========================================================================= */
+const DEFAULT_ADMIN_PIN = '2004';
+const ORDER_STATUSES = ['جديد', 'قيد التحضير', 'خرج للتوصيل', 'مكتمل', 'ملغي'];
+const ACTIVE_STEPS = ['جديد', 'قيد التحضير', 'خرج للتوصيل', 'مكتمل'];
+const FALLBACK_FOOD_IMG = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80';
+
+const DEFAULT_SETTINGS = {
+  storeName: 'marasi',
+  whatsappNumber: '201063440434',
+  operatingHours: 'يومياً من 11 ص حتى 2 ص',
+  isOpen: true,
+  pointsPer100: 10,
+  pointValueEgp: 0.5,
+  adminPin: DEFAULT_ADMIN_PIN
+};
+
+const DEFAULT_SIZES = [
+  { name: 'عادي', extraPrice: 0 },
+  { name: 'وسط', extraPrice: 15 },
+  { name: 'كبير', extraPrice: 30 }
+];
+
+const DEFAULT_ADDONS = [
+  { name: 'جبنة شيدر إضافية', price: 12 },
+  { name: 'صوص marasi الخاص', price: 10 },
+  { name: 'بطاطس مقرمشة', price: 20 }
+];
+
+const DEFAULT_MENU = [
+  { id: 'item-1', cat: 'burger', name: 'ماراسي برجر كلاسيك', desc: 'لحم بقري 150 جم، جبنة شيدر، خس، طماطم، صوص marasi', price: 85, oldPrice: 100, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80', rate: 4.9, badge: 'الأكثر طلباً', available: true, sizes: DEFAULT_SIZES, addons: DEFAULT_ADDONS },
+  { id: 'item-2', cat: 'burger', name: 'دبل تشيز برجر', desc: 'قطعتين لحم، جبنة مضاعفة، مخلل، بصل مكرمل', price: 120, oldPrice: 0, img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=500&q=80', rate: 4.8, badge: '', available: true, sizes: DEFAULT_SIZES, addons: DEFAULT_ADDONS },
+  { id: 'item-3', cat: 'burger', name: 'كريسبي تشيكن', desc: 'صدور دجاج مقرمشة، صوص رانش، خس، بطاطس', price: 75, oldPrice: 0, img: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=500&q=80', rate: 4.7, badge: 'جديد', available: true, sizes: DEFAULT_SIZES, addons: DEFAULT_ADDONS },
+  { id: 'item-4', cat: 'shawarma', name: 'شاورما فراخ', desc: 'شاورما فراخ، ثومية، مخلل، بطاطس في خبز صاج', price: 60, oldPrice: 70, img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=500&q=80', rate: 4.9, badge: 'خصم', available: true, sizes: [{ name: 'ساندوتش', extraPrice: 0 }, { name: 'دبل', extraPrice: 25 }], addons: [{ name: 'ثومية إضافية', price: 8 }, { name: 'جبنة موتزاريلا', price: 12 }] },
+  { id: 'item-5', cat: 'shawarma', name: 'شاورما لحم', desc: 'لحم مشوي على الفحم، طحينة، طماطم، بقدونس', price: 80, oldPrice: 0, img: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=500&q=80', rate: 4.8, badge: '', available: true, sizes: [{ name: 'ساندوتش', extraPrice: 0 }, { name: 'دبل', extraPrice: 30 }], addons: [{ name: 'طحينة إضافية', price: 8 }, { name: 'بصل سماق', price: 6 }] },
+  { id: 'item-6', cat: 'shawarma', name: 'طبق شاورما مشكل', desc: 'فراخ + لحم مع أرز، سلطة، ثومية، خبز', price: 145, oldPrice: 0, img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80', rate: 4.7, badge: '', available: true, sizes: [{ name: 'عادي', extraPrice: 0 }, { name: 'عائلي', extraPrice: 55 }], addons: DEFAULT_ADDONS },
+  { id: 'item-7', cat: 'pizza', name: 'بيتزا مارجريتا', desc: 'صوص طماطم، موزاريلا، ريحان طازج', price: 110, oldPrice: 0, img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80', rate: 4.6, badge: '', available: true, sizes: [{ name: 'وسط', extraPrice: 0 }, { name: 'كبير', extraPrice: 35 }], addons: [{ name: 'موتزاريلا إضافية', price: 18 }, { name: 'زيتون ومشروم', price: 14 }] },
+  { id: 'item-8', cat: 'pizza', name: 'بيتزا ماراسي سوبريم', desc: 'ببروني، فلفل رومي، زيتون، مشروم، جبنة', price: 155, oldPrice: 175, img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80', rate: 4.9, badge: 'الأكثر طلباً', available: true, sizes: [{ name: 'وسط', extraPrice: 0 }, { name: 'كبير', extraPrice: 40 }], addons: [{ name: 'ببروني إضافي', price: 22 }, { name: 'أطراف محشوة جبنة', price: 25 }] },
+  { id: 'item-9', cat: 'grill', name: 'ربع فرخة مشوية', desc: 'متبلة ومشوية على الفحم مع أرز وسلطة وثومية', price: 95, oldPrice: 0, img: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=500&q=80', rate: 4.8, badge: '', available: true, sizes: [{ name: 'ربع', extraPrice: 0 }, { name: 'نصف فرخة', extraPrice: 85 }], addons: DEFAULT_ADDONS },
+  { id: 'item-10', cat: 'grill', name: 'مشاوي مشكلة', desc: 'كفتة، كباب، ريش، شيش طاووق مع أرز وسلطات', price: 260, oldPrice: 0, img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80', rate: 4.9, badge: '', available: true, sizes: [{ name: 'فردي', extraPrice: 0 }, { name: 'ميكس عائلتي', extraPrice: 130 }], addons: DEFAULT_ADDONS },
+  { id: 'item-11', cat: 'dessert', name: 'كنافة بالقشطة', desc: 'كنافة ساخنة بالقشطة والقطر', price: 50, oldPrice: 0, img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80', rate: 4.8, badge: '', available: true, sizes: [{ name: 'علبة', extraPrice: 0 }, { name: 'صينية', extraPrice: 70 }], addons: [{ name: 'مكسرات مشكلة', price: 15 }] },
+  { id: 'item-12', cat: 'dessert', name: 'تشيز كيك فراولة', desc: 'تشيز كيك كريمي بصوص الفراولة الطازج', price: 65, oldPrice: 0, img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=500&q=80', rate: 4.7, badge: 'جديد', available: true, sizes: [{ name: 'قطعة', extraPrice: 0 }, { name: 'دبل', extraPrice: 30 }], addons: [{ name: 'صوص فراولة إضافي', price: 10 }] },
+  { id: 'item-13', cat: 'drinks', name: 'عصير مانجو طازج', desc: 'مانجو طبيعي 100% بدون سكر مضاف', price: 40, oldPrice: 0, img: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=500&q=80', rate: 4.8, badge: '', available: true, sizes: [{ name: 'كوب', extraPrice: 0 }, { name: 'لتر', extraPrice: 45 }], addons: [] },
+  { id: 'item-14', cat: 'drinks', name: 'مشروب غازي بارد', desc: 'مشروب غازي مثلج مع ثلج وليمون', price: 15, oldPrice: 0, img: 'https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=500&q=80', rate: 4.5, badge: '', available: true, sizes: [{ name: 'كانز', extraPrice: 0 }, { name: 'لتر', extraPrice: 18 }], addons: [] }
+];
+
+const DEFAULT_ZONES = [
+  { id: 'zone-badr', name: 'مدينة بدر', fee: 15, freeFrom: 200 },
+  { id: 'zone-shorouk', name: 'مدينة الشروق', fee: 25, freeFrom: 250 },
+  { id: 'zone-nasr', name: 'القاهرة - مدينة نصر', fee: 30, freeFrom: 300 },
+  { id: 'zone-tagamoa', name: 'التجمع الخامس والرحاب', fee: 35, freeFrom: 350 }
+];
+
+const DEFAULT_PROMOS = [
+  { id: 'promo-marasi30', code: 'MARASI30', type: 'percent', value: 30, minOrder: 0, active: true },
+  { id: 'promo-fixed25', code: 'FIXED25', type: 'fixed', value: 25, minOrder: 120, active: true }
+];
+
+/* =========================================================================
+   2. حالة التطبيق و Firebase
+   ========================================================================= */
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'marasi-enterprise-app';
+let db = null;
+let auth = null;
+let currentUser = null;
+let firebaseReady = false;
+let soundAlertEnabled = true;
+let knownOrderIds = new Set();
+let ordersInitialLoadDone = false;
+
+let state = {
+  settings: { ...DEFAULT_SETTINGS },
+  menu: [...DEFAULT_MENU],
+  zones: [...DEFAULT_ZONES],
+  promos: [...DEFAULT_PROMOS],
+  orders: [],
+  cartLines: [], // [{ lineId, menuId, name, cat, img, basePrice, sizeName, sizePrice, addons: [{name, price}], unitPrice, qty, specialNotes }]
+  selectedZoneId: DEFAULT_ZONES[0].id,
+  activeCat: 'all',
+  searchQuery: '',
+  appliedPromoCode: '',
+  useLoyaltyPoints: false,
+  loyaltyPoints: 50,
+  adminUnlocked: false,
+  adminOrderFilter: 'all',
+  adminOrderSearch: '',
+  myOrderIds: [],
+  lookupPhone: '',
+  detectedCoords: null,
+  customizingItem: null
+};
+
+try {
+  const savedLines = JSON.parse(localStorage.getItem('marasi_cart_lines_v2') || '[]');
+  if (Array.isArray(savedLines)) state.cartLines = savedLines;
+  const savedZone = localStorage.getItem('marasi_zone_v2');
+  if (savedZone) state.selectedZoneId = savedZone;
+  const savedMyOrders = JSON.parse(localStorage.getItem('marasi_my_orders_v2') || '[]');
+  if (Array.isArray(savedMyOrders)) state.myOrderIds = savedMyOrders;
+  const savedPoints = Number(localStorage.getItem('marasi_loyalty_v2'));
+  if (Number.isFinite(savedPoints) && savedPoints >= 0) state.loyaltyPoints = savedPoints;
+  const savedPhone = localStorage.getItem('marasi_phone_v2');
+  if (savedPhone) state.lookupPhone = savedPhone;
+} catch (e) {}
+
+const $ = id => document.getElementById(id);
+const money = n => Math.round(Number(n) || 0).toLocaleString('ar-EG') + ' ج.م';
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+function playNewOrderChime() {
+  if (!soundAlertEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(740, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.16);
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.36);
+  } catch (e) {}
+}
+
+function saveLocalPrefs() {
+  try {
+    localStorage.setItem('marasi_cart_lines_v2', JSON.stringify(state.cartLines));
+    localStorage.setItem('marasi_zone_v2', state.selectedZoneId);
+    localStorage.setItem('marasi_my_orders_v2', JSON.stringify(state.myOrderIds));
+    localStorage.setItem('marasi_loyalty_v2', String(state.loyaltyPoints));
+    localStorage.setItem('marasi_phone_v2', state.lookupPhone);
+  } catch (e) {}
+}
+
+/* =========================================================================
+   3. تطبيع اللغة العربية + الحساب المركزي للطلبات والولاء
+   ========================================================================= */
+function normalizeArabic(text = '') {
+  return String(text)
+    .toLowerCase()
+    .replace(/[أإآا]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .trim();
+}
+
+function getSelectedZone() {
+  return state.zones.find(z => z.id === state.selectedZoneId) || state.zones[0] || {
+    id: 'default',
+    name: 'مدينة بدر',
+    fee: 15,
+    freeFrom: 200
+  };
+}
+
+function findPromo(codeRaw) {
+  const clean = String(codeRaw || '').trim().toUpperCase();
+  if (!clean) return null;
+  return state.promos.find(p => p.active !== false && String(p.code).toUpperCase() === clean) || null;
+}
+
+/**
+ * دالة مركزية موحدة لحساب السلة، الخصومات، نقاط الولاء، التوصيل، والإجمالي
+ */
+function calculateOrderTotals({
+  lines = state.cartLines,
+  menuList = state.menu,
+  zoneObj = getSelectedZone(),
+  promoCode = state.appliedPromoCode,
+  useLoyalty = state.useLoyaltyPoints,
+  availablePoints = state.loyaltyPoints,
+  settings = state.settings
+} = {}) {
+  const validItems = [];
+  let subTotal = 0;
+
+  for (const rawLine of (lines || [])) {
+    const qty = Math.max(0, Math.floor(Number(rawLine.qty) || 0));
+    if (!qty) continue;
+    const menuItem = menuList.find(m => String(m.id) === String(rawLine.menuId));
+    if (menuItem && menuItem.available === false) continue;
+
+    const basePrice = menuItem ? Number(menuItem.price) || 0 : Number(rawLine.basePrice) || 0;
+    const sizePrice = Number(rawLine.sizePrice) || 0;
+    const addonsList = Array.isArray(rawLine.addons) ? rawLine.addons : [];
+    const addonsSum = addonsList.reduce((acc, a) => acc + (Number(a.price) || 0), 0);
+    const unitPrice = Math.max(0, basePrice + sizePrice + addonsSum);
+    const lineTotal = unitPrice * qty;
+
+    subTotal += lineTotal;
+    validItems.push({
+      lineId: rawLine.lineId,
+      menuId: rawLine.menuId,
+      name: menuItem ? menuItem.name : rawLine.name,
+      cat: menuItem ? menuItem.cat : rawLine.cat,
+      img: (menuItem && menuItem.img) || rawLine.img || FALLBACK_FOOD_IMG,
+      sizeName: rawLine.sizeName || 'عادي',
+      sizePrice,
+      addons: addonsList,
+      specialNotes: rawLine.specialNotes || '',
+      unitPrice,
+      qty,
+      lineTotal
+    });
+  }
+
+  const deliveryFee = subTotal === 0
+    ? 0
+    : (subTotal >= (Number(zoneObj.freeFrom) || 0) ? 0 : (Number(zoneObj.fee) || 0));
+
+  const promoObj = findPromo(promoCode);
+  let promoDiscount = 0;
+  let appliedPromoCode = '';
+
+  if (promoObj && subTotal > 0 && subTotal >= (Number(promoObj.minOrder) || 0)) {
+    if (promoObj.type === 'fixed') {
+      promoDiscount = Math.min(subTotal, Math.round(Number(promoObj.value) || 0));
+    } else {
+      promoDiscount = Math.round(subTotal * (Number(promoObj.value) || 0) / 100);
+    }
+    appliedPromoCode = promoObj.code;
+  }
+
+  const afterPromo = Math.max(0, subTotal - promoDiscount);
+  const pointVal = Number(settings.pointValueEgp) || 0.5;
+  let loyaltyDiscount = 0;
+  let pointsRedeemed = 0;
+
+  if (useLoyalty && afterPromo > 0 && availablePoints > 0 && pointVal > 0) {
+    const maxPointsForOrder = Math.floor(afterPromo / pointVal);
+    pointsRedeemed = Math.min(Math.floor(availablePoints), maxPointsForOrder);
+    loyaltyDiscount = Math.round(pointsRedeemed * pointVal);
+  }
+
+  const grandTotal = Math.max(0, afterPromo - loyaltyDiscount + deliveryFee);
+  const earnedPoints = Math.floor((afterPromo / 100) * (Number(settings.pointsPer100) || 0));
+
+  return {
+    items: validItems,
+    subTotal,
+    deliveryFee,
+    promoDiscount,
+    appliedPromoCode,
+    promoObj,
+    loyaltyDiscount,
+    pointsRedeemed,
+    earnedPoints,
+    grandTotal,
+    zoneName: zoneObj.name,
+    freeFrom: Number(zoneObj.freeFrom) || 0
+  };
+}
+
+function validateOrderInput({ name, phone, address, totals }) {
+  if (!state.settings.isOpen) return 'المطعم مغلق حالياً لاستقبال الطلبات';
+  if (!totals.items.length) return 'السلة فارغة، أضف أصنافاً أولاً';
+  if (!name || name.trim().length < 2) return 'يرجى كتابة الاسم الكامل';
+  const digitsOnly = String(phone || '').replace(/\s+/g, '');
+  if (!/^01[0125][0-9]{8}$/.test(digitsOnly)) return 'يرجى إدخال رقم موبايل مصري صحيح (11 رقماً يبدأ بـ 01)';
+  if (!address || address.trim().length < 5) return 'يرجى كتابة العنوان بالتفصيل';
+  return null;
+}
+
+/* =========================================================================
+   4. تهيئة ومزامنة قاعدة البيانات اللحظية (Firestore)
+   ========================================================================= */
+function getPublicCollection(colName) {
+  return collection(db, 'artifacts', appId, 'public', 'data', colName);
+}
+
+async function seedInitialDataIfEmpty() {
+  if (!firebaseReady || !currentUser) return;
+  try {
+    const seedFlagRef = doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'initialized_v2');
+    const seedSnap = await getDoc(seedFlagRef);
+
+    if (!seedSnap.exists()) {
+      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main'), DEFAULT_SETTINGS);
+      for (const item of DEFAULT_MENU) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'menuItems', item.id), item);
+      }
+      for (const zone of DEFAULT_ZONES) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'deliveryZones', zone.id), zone);
+      }
+      for (const promo of DEFAULT_PROMOS) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'promoCodes', promo.id), promo);
+      }
+      await setDoc(seedFlagRef, { seededAt: new Date().toISOString() });
+    }
+  } catch (err) {
+    console.error('Seed error:', err);
+  }
+}
+
+function subscribeToFirestoreCollections() {
+  if (!firebaseReady || !currentUser) return;
+
+  // Settings
+  onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main'), snap => {
+    if (snap.exists()) {
+      state.settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+      applyStoreSettingsToUI();
+      renderCart();
+      renderAdminSettingsForm();
+    }
+  }, err => console.error('Settings error:', err));
+
+  // Menu
+  onSnapshot(getPublicCollection('menuItems'), snap => {
+    const rows = [];
+    snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+    if (rows.length > 0) {
+      state.menu = rows;
+    }
+    renderMenu();
+    renderCart();
+    renderAdminMenu();
+  }, err => console.error('Menu error:', err));
+
+  // Delivery Zones
+  onSnapshot(getPublicCollection('deliveryZones'), snap => {
+    const rows = [];
+    snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+    if (rows.length > 0) {
+      state.zones = rows;
+      if (!state.zones.some(z => z.id === state.selectedZoneId)) {
+        state.selectedZoneId = state.zones[0].id;
+      }
+    }
+    renderZonesUI();
+    renderCart();
+    renderAdminZones();
+  }, err => console.error('Zones error:', err));
+
+  // Promo Codes
+  onSnapshot(getPublicCollection('promoCodes'), snap => {
+    const rows = [];
+    snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+    if (rows.length > 0) {
+      state.promos = rows;
+    }
+    renderCart();
+    renderAdminPromos();
+  }, err => console.error('Promos error:', err));
+
+  // Orders
+  onSnapshot(getPublicCollection('orders'), snap => {
+    const rows = [];
+    let hasBrandNewOrder = false;
+
+    snap.forEach(d => {
+      const orderObj = { id: d.id, ...d.data() };
+      rows.push(orderObj);
+      if (ordersInitialLoadDone && !knownOrderIds.has(d.id) && orderObj.status === 'جديد') {
+        hasBrandNewOrder = true;
+      }
+      knownOrderIds.add(d.id);
+    });
+
+    rows.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    state.orders = rows;
+    ordersInitialLoadDone = true;
+
+    if (hasBrandNewOrder && state.adminUnlocked) {
+      playNewOrderChime();
+      toast('🔔 وصل طلب جديد للمطبخ!');
+    }
+
+    renderLiveOrderTracker();
+    renderMyOrdersModal();
+    renderAdminOrders();
+    renderAnalytics();
+  }, err => console.error('Orders error:', err));
+}
+
+async function initFirebase() {
+  try {
+    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+      const firebaseConfig = JSON.parse(__firebase_config);
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      onAuthStateChanged(auth, async user => {
+        currentUser = user;
+        if (user) {
+          firebaseReady = true;
+          $('dbStatusBadge').textContent = '🟢 متصل بقاعدة البيانات';
+          await seedInitialDataIfEmpty();
+          subscribeToFirestoreCollections();
+        }
+      });
+
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        await signInWithCustomToken(auth, __initial_auth_token);
+      } else {
+        await signInAnonymously(auth);
+      }
+    } else {
+      $('dbStatusBadge').textContent = '🟡 وضع محلي تجريبي';
+      applyStoreSettingsToUI();
+      renderLiveOrderTracker();
+      renderAdminOrders();
+      renderAdminMenu();
+      renderAdminZones();
+      renderAdminPromos();
+      renderAnalytics();
+      renderAdminSettingsForm();
+    }
+  } catch (err) {
+    console.error('Firebase init error:', err);
+    $('dbStatusBadge').textContent = '🟡 وضع محلي تجريبي';
+  }
+}
+
+/* =========================================================================
+   5. عرض الواجهة: الإعدادات، المناطق، المنيو، التخصيص، والسلة
+   ========================================================================= */
+function applyStoreSettingsToUI() {
+  const s = state.settings;
+  const brandHtml = s.storeName && s.storeName.length > 2
+    ? `${s.storeName.slice(0, 2)}<span>${s.storeName.slice(2)}</span>`
+    : `${s.storeName || 'marasi'}`;
+
+  $('brandLogo').innerHTML = brandHtml;
+  $('footerLogo').innerHTML = brandHtml;
+  document.title = `${s.storeName || 'marasi'} | اطلب أكلك لحد باب البيت`;
+  $('footerContactLine').textContent = `📞 ${s.whatsappNumber || ''}  |  🕘 ${s.operatingHours || ''}`;
+  $('storeHoursBadge').textContent = s.operatingHours || '';
+  $('closedStoreBanner').classList.toggle('show', s.isOpen === false);
+  $('loyaltyHeroText').textContent = `اكسب ${s.pointsPer100 || 10} نقاط لكل 100 ج.م (النقطة = ${s.pointValueEgp || 0.5} ج.م)`;
+  $('loyaltyPointsBadge').textContent = state.loyaltyPoints;
+  $('modalLoyaltyBalance').textContent = state.loyaltyPoints;
+  $('checkoutLoyaltyAvail').textContent = state.loyaltyPoints;
+}
+
+function renderZonesUI() {
+  const zone = getSelectedZone();
+  $('headerLocationText').textContent = `التوصيل إلى: ${zone.name} (${zone.fee ? money(zone.fee) : 'مجاني'})`;
+  $('heroFreeDeliveryText').textContent = `توصيل مجاني في ${zone.name} فوق ${money(zone.freeFrom)}`;
+
+  const optionsHtml = state.zones.map(z =>
+    `<option value="${z.id}" ${z.id === state.selectedZoneId ? 'selected' : ''}>${z.name} — توصيل ${z.fee ? money(z.fee) : 'مجاني'} (مجاني من ${money(z.freeFrom)})</option>`
+  ).join('');
+
+  $('drawerZoneSelect').innerHTML = optionsHtml;
+  $('cZone').innerHTML = optionsHtml;
+  $('zoneHintText').textContent = `رسوم التوصيل الحالية لـ "${zone.name}": ${zone.fee ? money(zone.fee) : 'مجاني'} — توصيل مجاني للطلبات من ${money(zone.freeFrom)} فأكثر.`;
+}
+
+function renderMenu() {
+  const normQuery = normalizeArabic(state.searchQuery);
+  const filtered = state.menu.filter(item => {
+    const matchCat = state.activeCat === 'all' || item.cat === state.activeCat;
+    const searchable = normalizeArabic(`${item.name} ${item.desc} ${item.badge || ''}`);
+    const matchSearch = !normQuery || searchable.includes(normQuery);
+    return matchCat && matchSearch;
+  });
+
+  $('menu').innerHTML = filtered.map(m => {
+    const isAvail = m.available !== false;
+    const oldPriceNum = Number(m.oldPrice) || 0;
+    const linesForItem = state.cartLines.filter(l => String(l.menuId) === String(m.id));
+    const itemQty = linesForItem.reduce((sum, l) => sum + (Number(l.qty) || 0), 0);
+
+    return `
+      <article class="card ${!isAvail ? 'unavailable' : ''}">
+        <div class="card-img">
+          ${!isAvail
+            ? `<span class="badge soldout">غير متاح</span>`
+            : (m.badge ? `<span class="badge">${m.badge}</span>` : '')}
+          <img src="${m.img || FALLBACK_FOOD_IMG}" alt="${m.name}" loading="lazy" onerror="this.src='${FALLBACK_FOOD_IMG}'">
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>${m.name}</h3>
+            <p>${m.desc}</p>
+            <span class="rating">⭐ ${m.rate || 4.8}</span>
+          </div>
+          <div class="card-foot">
+            <span class="price">
+              ${money(m.price)}
+              ${oldPriceNum > Number(m.price) ? `<del>${money(oldPriceNum)}</del>` : ''}
+            </span>
+            ${!isAvail
+              ? `<button class="add-btn" disabled>غير متاح</button>`
+              : (itemQty > 0
+                ? `<div class="qty">
+                     <button type="button" data-quick-dec="${m.id}" aria-label="تقليل">−</button>
+                     <span>${itemQty}</span>
+                     <button type="button" data-open-customize="${m.id}" aria-label="إضافة أو تخصيص">+</button>
+                   </div>`
+                : `<button class="add-btn" type="button" data-open-customize="${m.id}">+ اختر</button>`)}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  $('noResults').style.display = filtered.length ? 'none' : 'block';
+  $('menuCount').textContent = `${filtered.length} صنف`;
+}
+
+/* ===== Meal Customization Modal ===== */
+function openCustomizeModal(menuId) {
+  const item = state.menu.find(m => String(m.id) === String(menuId));
+  if (!item || item.available === false) {
+    return toast('هذا الصنف غير متاح حالياً');
+  }
+
+  const sizes = Array.isArray(item.sizes) && item.sizes.length ? item.sizes : DEFAULT_SIZES;
+  const addons = Array.isArray(item.addons) ? item.addons : DEFAULT_ADDONS;
+
+  state.customizingItem = { item, sizes, addons };
+  $('custItemName').textContent = item.name;
+  $('custItemDesc').textContent = item.desc;
+  $('custSpecialNotes').value = '';
+
+  $('custSizesList').innerHTML = sizes.map((s, idx) => `
+    <label class="flex items-center justify-between p-2.5 rounded-xl border border-[#ececec] bg-[#fafafa] cursor-pointer text-sm font-bold">
+      <span class="flex items-center gap-2">
+        <input type="radio" name="custSize" value="${idx}" ${idx === 0 ? 'checked' : ''} class="accent-[#ff5a00]">
+        <span>${s.name}</span>
+      </span>
+      <span class="text-[#ff5a00]">${Number(s.extraPrice) > 0 ? `+${money(s.extraPrice)}` : 'الأساسي'}</span>
+    </label>
+  `).join('');
+
+  $('custAddonsList').innerHTML = addons.length
+    ? addons.map((a, idx) => `
+        <label class="flex items-center justify-between p-2.5 rounded-xl border border-[#ececec] bg-[#fafafa] cursor-pointer text-sm font-bold">
+          <span class="flex items-center gap-2">
+            <input type="checkbox" name="custAddon" value="${idx}" class="accent-[#ff5a00] w-4 h-4">
+            <span>${a.name}</span>
+          </span>
+          <span class="text-[#ff5a00]">+${money(a.price)}</span>
+        </label>
+      `).join('')
+    : `<p class="text-xs text-gray-400">لا توجد إضافات إضافية لهذا الصنف</p>`;
+
+  updateCustomizedPricePreview();
+  $('customizeModal').classList.add('show');
+}
+
+function getSelectedCustomizationData() {
+  if (!state.customizingItem) return null;
+  const { item, sizes, addons } = state.customizingItem;
+  const sizeIdx = Number(document.querySelector('input[name="custSize"]:checked')?.value || 0);
+  const chosenSize = sizes[sizeIdx] || sizes[0] || { name: 'عادي', extraPrice: 0 };
+
+  const checkedAddons = Array.from(document.querySelectorAll('input[name="custAddon"]:checked'))
+    .map(cb => addons[Number(cb.value)])
+    .filter(Boolean);
+
+  const specialNotes = $('custSpecialNotes').value.trim();
+  const addonsCost = checkedAddons.reduce((sum, a) => sum + (Number(a.price) || 0), 0);
+  const unitPrice = (Number(item.price) || 0) + (Number(chosenSize.extraPrice) || 0) + addonsCost;
+
+  return {
+    item,
+    sizeName: chosenSize.name,
+    sizePrice: Number(chosenSize.extraPrice) || 0,
+    addons: checkedAddons,
+    specialNotes,
+    unitPrice
+  };
+}
+
+function updateCustomizedPricePreview() {
+  const data = getSelectedCustomizationData();
+  if (!data) return;
+  $('custCalculatedPrice').textContent = money(data.unitPrice);
+}
+
+function addCustomizedToCart() {
+  const data = getSelectedCustomizationData();
+  if (!data) return;
+
+  const addonKey = data.addons.map(a => a.name).sort().join('|');
+  const lineId = `${data.item.id}__${data.sizeName}__${addonKey}__${data.specialNotes}`;
+
+  const existing = state.cartLines.find(l => l.lineId === lineId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    state.cartLines.push({
+      lineId,
+      menuId: data.item.id,
+      name: data.item.name,
+      cat: data.item.cat,
+      img: data.item.img || FALLBACK_FOOD_IMG,
+      basePrice: Number(data.item.price) || 0,
+      sizeName: data.sizeName,
+      sizePrice: data.sizePrice,
+      addons: data.addons,
+      unitPrice: data.unitPrice,
+      qty: 1,
+      specialNotes: data.specialNotes
+    });
+  }
+
+  $('customizeModal').classList.remove('show');
+  state.customizingItem = null;
+  renderCart();
+  renderMenu();
+  toast('تمت إضافة الوجبة المخصصة للسلة ✅');
+}
+
+/* ===== Cart Drawer ===== */
+function renderCart() {
+  const totals = calculateOrderTotals();
+  const totalCount = totals.items.reduce((sum, i) => sum + i.qty, 0);
+  $('cartCount').textContent = totalCount;
+
+  $('cartItems').innerHTML = totals.items.length
+    ? totals.items.map(line => {
+        const extrasParts = [];
+        if (line.sizeName && line.sizeName !== 'عادي') extrasParts.push(`الحجم: ${line.sizeName}`);
+        if (line.addons?.length) extrasParts.push(`إضافات: ${line.addons.map(a => a.name).join('، ')}`);
+        if (line.specialNotes) extrasParts.push(`ملاحظة: ${line.specialNotes}`);
+
+        return `
+          <div class="cart-item">
+            <img class="thumb" src="${line.img}" alt="${line.name}" onerror="this.src='${FALLBACK_FOOD_IMG}'">
+            <div class="meta">
+              <b>${line.name}</b>
+              ${extrasParts.length ? `<span class="addons-txt">${extrasParts.join(' • ')}</span>` : ''}
+              <small>${money(line.lineTotal)} (${money(line.unitPrice)} × ${line.qty})</small>
+            </div>
+            <div class="qty">
+              <button type="button" data-line-dec="${line.lineId}" aria-label="تقليل">−</button>
+              <span>${line.qty}</span>
+              <button type="button" data-line-inc="${line.lineId}" aria-label="زيادة">+</button>
+            </div>
+          </div>
+        `;
+      }).join('')
+    : `<div class="empty"><div>🛒</div>سلتك فاضية، ضيف أكلك المفضل!</div>`;
+
+  $('subTotal').textContent = money(totals.subTotal);
+  $('deliveryFee').textContent = totals.subTotal === 0
+    ? money(0)
+    : (totals.deliveryFee ? money(totals.deliveryFee) : 'مجاني 🎉');
+
+  $('discountRow').style.display = totals.promoDiscount > 0 ? 'flex' : 'none';
+  $('discountVal').textContent = `- ${money(totals.promoDiscount)} (${totals.appliedPromoCode})`;
+
+  $('loyaltyDiscountRow').style.display = totals.loyaltyDiscount > 0 ? 'flex' : 'none';
+  $('loyaltyDiscountVal').textContent = `- ${money(totals.loyaltyDiscount)} (${totals.pointsRedeemed} نقطة)`;
+
+  $('grandTotal').textContent = money(totals.grandTotal);
+  $('checkoutBtn').disabled = totals.items.length === 0;
+
+  renderCheckoutTotals();
+  saveLocalPrefs();
+}
+
+function renderCheckoutTotals() {
+  const totals = calculateOrderTotals();
+  $('mSubTotal').textContent = money(totals.subTotal);
+  $('mDeliveryFee').textContent = totals.subTotal === 0
+    ? money(0)
+    : (totals.deliveryFee ? money(totals.deliveryFee) : 'مجاني 🎉');
+
+  $('mDiscountWrap').style.display = totals.promoDiscount > 0 ? 'flex' : 'none';
+  $('mDiscountVal').textContent = `- ${money(totals.promoDiscount)} (${totals.appliedPromoCode})`;
+
+  $('mLoyaltyWrap').style.display = totals.loyaltyDiscount > 0 ? 'flex' : 'none';
+  $('mLoyaltyVal').textContent = `- ${money(totals.loyaltyDiscount)}`;
+
+  $('modalTotal').textContent = money(totals.grandTotal);
+  $('loyaltyRedeemInfo').textContent = `سيتم خصم ${totals.pointsRedeemed} نقطة بقيمة ${money(totals.loyaltyDiscount)} • وستكسب +${totals.earnedPoints} نقطة من هذا الطلب`;
+}
+
+function changeLineQty(lineId, delta) {
+  const target = state.cartLines.find(l => l.lineId === lineId);
+  if (!target) return;
+  target.qty += delta;
+  if (target.qty <= 0) {
+    state.cartLines = state.cartLines.filter(l => l.lineId !== lineId);
+  }
+  renderCart();
+  renderMenu();
+}
+
+/* =========================================================================
+   6. إتمام الطلب، متابعة الحالة بالخطوات، وإعادة الطلب ("اطلبها تاني")
+   ========================================================================= */
+function buildOrderMessage(orderData) {
+  const lines = orderData.items.map(i => {
+    const extras = [];
+    if (i.sizeName && i.sizeName !== 'عادي') extras.push(i.sizeName);
+    if (i.addons?.length) extras.push(i.addons.map(a => a.name).join('، '));
+    if (i.specialNotes) extras.push(`ملاحظة: ${i.specialNotes}`);
+    const extraStr = extras.length ? ` [${extras.join(' | ')}]` : '';
+    return `• ${i.name}${extraStr} × ${i.qty} = ${Math.round(i.lineTotal)} ج.م`;
+  });
+
+  return [
+    `🍽️ *طلب جديد من ${state.settings.storeName || 'marasi'} (${orderData.orderCode})*`,
+    '',
+    ...lines,
+    '',
+    `المجموع الفرعي: ${Math.round(orderData.subTotal)} ج.م`,
+    orderData.promoDiscount > 0 ? `خصم كود (${orderData.promoCode}): -${Math.round(orderData.promoDiscount)} ج.م` : '',
+    orderData.loyaltyDiscount > 0 ? `خصم نقاط الولاء (${orderData.pointsRedeemed} نقطة): -${Math.round(orderData.loyaltyDiscount)} ج.م` : '',
+    `منطقة التوصيل: ${orderData.zoneName}`,
+    `التوصيل: ${orderData.deliveryFee ? Math.round(orderData.deliveryFee) + ' ج.م' : 'مجاني'}`,
+    `*الإجمالي: ${Math.round(orderData.grandTotal)} ج.م*`,
+    '',
+    `👤 الاسم: ${orderData.customerName}`,
+    `📞 الموبايل: ${orderData.customerPhone}`,
+    `📍 المنطقة: ${orderData.zoneName}`,
+    `🏠 العنوان: ${orderData.address}${orderData.buildingDetails ? ' — ' + orderData.buildingDetails : ''}`,
+    orderData.gpsLink ? `🗺️ الموقع: ${orderData.gpsLink}` : '',
+    orderData.notes ? `📝 ملاحظات: ${orderData.notes}` : '',
+    `💳 الدفع: ${orderData.paymentMethod}`
+  ].filter(Boolean).join('\n');
+}
+
+async function submitOrder({ openWhatsappAfter = false } = {}) {
+  const totals = calculateOrderTotals();
+  const customerName = $('cName').value.trim();
+  const customerPhone = $('cPhone').value.trim().replace(/\s+/g, '');
+  const buildingDetails = $('cBuilding').value.trim();
+  const address = $('cAddress').value.trim();
+  const notes = $('cNotes').value.trim();
+  const paymentMethod = document.querySelector('input[name="pay"]:checked')?.value || 'كاش عند الاستلام';
+
+  const errorMsg = validateOrderInput({
+    name: customerName,
+    phone: customerPhone,
+    address,
+    totals
+  });
+  if (errorMsg) {
+    return toast(`${errorMsg} ⚠️`);
+  }
+
+  const orderCode = 'MRS-' + Math.floor(100000 + Math.random() * 900000);
+  const gpsLink = state.detectedCoords
+    ? `https://maps.google.com/?q=${state.detectedCoords.lat},${state.detectedCoords.lng}`
+    : '';
+
+  const newOrder = {
+    orderCode,
+    status: 'جديد',
+    cancelReason: '',
+    customerName,
+    customerPhone,
+    zoneId: getSelectedZone().id,
+    zoneName: totals.zoneName,
+    buildingDetails,
+    address,
+    gpsLink,
+    notes,
+    paymentMethod,
+    promoCode: totals.appliedPromoCode || '',
+    promoDiscount: totals.promoDiscount,
+    pointsRedeemed: totals.pointsRedeemed,
+    loyaltyDiscount: totals.loyaltyDiscount,
+    earnedPoints: totals.earnedPoints,
+    items: totals.items,
+    subTotal: totals.subTotal,
+    deliveryFee: totals.deliveryFee,
+    grandTotal: totals.grandTotal,
+    createdAt: new Date().toISOString(),
+    createdAtMs: Date.now()
+  };
+
+  let savedDocId = orderCode;
+
+  if (firebaseReady && currentUser) {
+    try {
+      const docRef = await addDoc(getPublicCollection('orders'), newOrder);
+      savedDocId = docRef.id;
+    } catch (err) {
+      console.error('Order save error:', err);
+      toast('تعذر الحفظ السحابي، تم تجهيز الطلب محلياً');
+    }
+  } else {
+    state.orders.unshift({ id: savedDocId, ...newOrder });
+    renderLiveOrderTracker();
+    renderAdminOrders();
+    renderAnalytics();
+  }
+
+  // تحديث نقاط الولاء وسجل العميل
+  state.loyaltyPoints = Math.max(0, state.loyaltyPoints - totals.pointsRedeemed + totals.earnedPoints);
+  state.lookupPhone = customerPhone;
+  state.myOrderIds = [savedDocId, ...state.myOrderIds.filter(id => id !== savedDocId)].slice(0, 20);
+
+  state.cartLines = [];
+  state.appliedPromoCode = '';
+  state.useLoyaltyPoints = false;
+  state.detectedCoords = null;
+  $('useLoyaltyCheckbox').checked = false;
+  ['cName', 'cPhone', 'cBuilding', 'cAddress', 'cNotes', 'cPromo'].forEach(id => { $(id).value = ''; });
+  $('promoFeedback').textContent = '';
+
+  applyStoreSettingsToUI();
+  saveLocalPrefs();
+  renderCart();
+  renderMenu();
+  closeCheckoutModal();
+
+  if (openWhatsappAfter) {
+    window.open(`https://wa.me/${state.settings.whatsappNumber}?text=${encodeURIComponent(buildOrderMessage(newOrder))}`, '_blank');
+  }
+
+  toast(`تم تسجيل طلبك ${orderCode} بنجاح (+${totals.earnedPoints} نقطة) 🎉`);
+}
+
+function renderLiveOrderTracker() {
+  const banner = $('liveOrderBanner');
+  const myOrder = state.orders.find(o => state.myOrderIds.includes(o.id));
+
+  if (!myOrder) {
+    banner.classList.remove('show');
+    return;
+  }
+
+  banner.classList.add('show');
+  const status = myOrder.status || 'جديد';
+  const stClass = 'st-' + String(status).replace(/\s+/g, '_');
+
+  $('trackedOrderCode').textContent = `#${myOrder.orderCode || myOrder.id}`;
+  $('trackedOrderStatus').className = `status-badge ${stClass}`;
+  $('trackedOrderStatus').textContent = status;
+  $('trackedOrderSummary').textContent = `${myOrder.zoneName || ''} • الإجمالي ${money(myOrder.grandTotal)} • ${myOrder.items?.length || 0} أصناف`;
+
+  if (status === 'ملغي' && myOrder.cancelReason) {
+    $('trackedOrderCancelReason').style.display = 'block';
+    $('trackedOrderCancelReason').textContent = `سبب الإلغاء: ${myOrder.cancelReason}`;
+  } else {
+    $('trackedOrderCancelReason').style.display = 'none';
+  }
+
+  const currentIdx = ACTIVE_STEPS.indexOf(status);
+  document.querySelectorAll('#customerOrderStepper .step-item').forEach((el, idx) => {
+    el.classList.remove('done', 'current');
+    if (status === 'ملغي') return;
+    if (idx < currentIdx) el.classList.add('done');
+    else if (idx === currentIdx) el.classList.add('current');
+  });
+}
+
+function reorderPastOrder(orderId) {
+  const ord = state.orders.find(o => o.id === orderId);
+  if (!ord || !Array.isArray(ord.items) || !ord.items.length) {
+    return toast('تعذر استرجاع أصناف هذا الطلب');
+  }
+
+  let addedCount = 0;
+  for (const it of ord.items) {
+    const menuItem = state.menu.find(m => String(m.id) === String(it.menuId));
+    if (menuItem && menuItem.available === false) continue;
+
+    const unitPrice = menuItem
+      ? (Number(menuItem.price) || 0) + (Number(it.sizePrice) || 0) + (it.addons || []).reduce((s, a) => s + (Number(a.price) || 0), 0)
+      : (Number(it.unitPrice) || 0);
+
+    const lineId = `${it.menuId}__${it.sizeName || 'عادي'}__${(it.addons || []).map(a => a.name).join('|')}__${it.specialNotes || ''}`;
+    const existing = state.cartLines.find(l => l.lineId === lineId);
+    if (existing) {
+      existing.qty += (Number(it.qty) || 1);
+    } else {
+      state.cartLines.push({
+        lineId,
+        menuId: it.menuId,
+        name: menuItem ? menuItem.name : it.name,
+        cat: menuItem ? menuItem.cat : it.cat,
+        img: (menuItem && menuItem.img) || it.img || FALLBACK_FOOD_IMG,
+        basePrice: menuItem ? Number(menuItem.price) : Number(it.basePrice) || unitPrice,
+        sizeName: it.sizeName || 'عادي',
+        sizePrice: Number(it.sizePrice) || 0,
+        addons: Array.isArray(it.addons) ? it.addons : [],
+        unitPrice,
+        qty: Number(it.qty) || 1,
+        specialNotes: it.specialNotes || ''
+      });
+    }
+    addedCount++;
+  }
+
+  if (!addedCount) {
+    return toast('الأصناف السابقة غير متاحة حالياً');
+  }
+
+  $('myOrdersModal').classList.remove('show');
+  renderCart();
+  renderMenu();
+  openCart();
+  toast('تمت إضافة عناصر الطلب السابق إلى السلة 🔁');
+}
+
+function renderMyOrdersModal() {
+  const listEl = $('myOrdersList');
+  const phoneFilter = String(state.lookupPhone || '').replace(/\s+/g, '');
+  $('lookupPhoneInput').value = state.lookupPhone || '';
+  $('modalLoyaltyBalance').textContent = state.loyaltyPoints;
+
+  const matching = state.orders.filter(o =>
+    state.myOrderIds.includes(o.id) || (phoneFilter && String(o.customerPhone || '').replace(/\s+/g, '') === phoneFilter)
+  );
+
+  if (!matching.length) {
+    listEl.innerHTML = `<div class="empty"><div>🧾</div>لا توجد طلبات مطابقة بعد. أدخل رقم موبايلك للبحث عن طلباتك السابقة.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = matching.map(o => {
+    const stClass = 'st-' + String(o.status || 'جديد').replace(/\s+/g, '_');
+    const itemsText = (o.items || []).map(i => `${i.name} (${i.qty})`).join('، ');
+    return `
+      <div class="border border-[#ececec] rounded-2xl p-3.5 bg-[#fafafa]">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <strong>طلب #${o.orderCode || o.id}</strong>
+          <span class="status-badge ${stClass}">${o.status || 'جديد'}</span>
+        </div>
+        <p class="text-xs text-gray-600 mt-1">${itemsText}</p>
+        ${o.cancelReason ? `<p class="text-xs text-red-600 font-bold mt-1">سبب الإلغاء: ${o.cancelReason}</p>` : ''}
+        <div class="flex items-center justify-between gap-2 text-xs mt-2.5 pt-2 border-t border-dashed border-gray-200 flex-wrap">
+          <span>📍 ${o.zoneName || ''} • <strong class="text-[#ff5a00]">${money(o.grandTotal)}</strong></span>
+          <button type="button" class="btn sm" data-reorder-id="${o.id}">🔁 اطلبها تاني</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* =========================================================================
+   7. لوحة التحكم الكاملة: المطبخ الحي، المنيو والإضافات، المناطق/الأكواد، التقارير، والإعدادات
+   ========================================================================= */
+function getEffectiveAdminPin() {
+  return String(state.settings.adminPin || DEFAULT_ADMIN_PIN).trim();
+}
+
+function renderAdminAuthView() {
+  if (state.adminUnlocked) {
+    $('adminLoginBox').style.display = 'none';
+    $('adminWorkspace').style.display = 'block';
+    renderAdminOrders();
+    renderAdminMenu();
+    renderAdminZones();
+    renderAdminPromos();
+    renderAnalytics();
+    renderAdminSettingsForm();
+  } else {
+    $('adminLoginBox').style.display = 'block';
+    $('adminWorkspace').style.display = 'none';
+    $('adminPinInput').value = '';
+  }
+}
+
+function renderAdminOrders() {
+  $('adminOrdersCount').textContent = state.orders.length;
+  const container = $('adminOrdersList');
+  const qNorm = normalizeArabic(state.adminOrderSearch);
+
+  const filtered = state.orders.filter(o => {
+    const matchStatus = state.adminOrderFilter === 'all' || (o.status || 'جديد') === state.adminOrderFilter;
+    const searchable = normalizeArabic(`${o.orderCode || ''} ${o.id || ''} ${o.customerName || ''} ${o.customerPhone || ''} ${o.zoneName || ''}`);
+    const matchSearch = !qNorm || searchable.includes(qNorm);
+    return matchStatus && matchSearch;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty"><div>📦</div>لا توجد طلبات مطابقة للفلتر الحالي</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(o => {
+    const st = o.status || 'جديد';
+    const stClass = 'st-' + String(st).replace(/\s+/g, '_');
+    const itemsHtml = (o.items || []).map(i => {
+      const details = [];
+      if (i.sizeName && i.sizeName !== 'عادي') details.push(i.sizeName);
+      if (i.addons?.length) details.push(i.addons.map(a => a.name).join('، '));
+      if (i.specialNotes) details.push(`"${i.specialNotes}"`);
+      return `<li class="text-xs text-gray-700">• <strong>${i.name}</strong> ${details.length ? `<span class="text-gray-500">(${details.join(' | ')})</span>` : ''} × ${i.qty} = <strong>${money(i.lineTotal)}</strong></li>`;
+    }).join('');
+
+    const statusOptions = ORDER_STATUSES.map(opt =>
+      `<option value="${opt}" ${st === opt ? 'selected' : ''}>${opt}</option>`
+    ).join('');
+
+    return `
+      <div class="border border-[#ececec] rounded-2xl p-4 bg-white shadow-sm">
+        <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-[#f0f0f0]">
+          <div>
+            <span class="font-extrabold text-base">#${o.orderCode || o.id}</span>
+            <span class="text-xs text-gray-500 mr-2">${o.customerName || ''} — ${o.customerPhone || ''}</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="status-badge ${stClass}">${st}</span>
+            <select class="p-1.5 rounded-xl border border-[#ececec] text-xs font-bold bg-[#fafafa]" data-order-status="${o.id}">
+              ${statusOptions}
+            </select>
+          </div>
+        </div>
+
+        <ul class="my-2.5 space-y-1">${itemsHtml}</ul>
+
+        <div class="text-xs text-gray-600 space-y-1 bg-[#fafafa] p-2.5 rounded-xl">
+          <div>📍 <strong>المنطقة:</strong> ${o.zoneName || '-'} | <strong>العنوان:</strong> ${o.address || '-'} ${o.buildingDetails ? `(${o.buildingDetails})` : ''}</div>
+          ${o.gpsLink ? `<div>🗺️ <a href="${o.gpsLink}" target="_blank" rel="noopener" class="text-[#2563eb] underline font-bold">فتح موقع الخريطة</a></div>` : ''}
+          ${o.notes ? `<div>📝 <strong>ملاحظات:</strong> ${o.notes}</div>` : ''}
+          <div>💳 <strong>الدفع:</strong> ${o.paymentMethod || 'كاش'} ${o.promoCode ? `| 🎟️ كود: <strong>${o.promoCode}</strong>` : ''} ${o.pointsRedeemed ? `| ⭐ نقاط مستبدلة: <strong>${o.pointsRedeemed}</strong>` : ''}</div>
+          ${o.cancelReason ? `<div class="text-red-600 font-bold">❌ سبب الإلغاء: ${o.cancelReason}</div>` : ''}
+        </div>
+
+        <div class="flex items-center justify-between gap-2 flex-wrap mt-3 pt-2 border-t border-[#f0f0f0]">
+          <div class="font-extrabold text-sm text-[#ff5a00]">الإجمالي: ${money(o.grandTotal)}</div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn secondary sm" data-print-order="${o.id}">🖨️ طباعة</button>
+            <button type="button" class="btn green sm" data-wa-order="${o.id}">💬 واتساب</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function printOrderReceipt(orderId) {
+  const o = state.orders.find(x => x.id === orderId);
+  if (!o) return;
+  const rowsHtml = (o.items || []).map(i => `
+    <tr>
+      <td style="padding:6px;border-bottom:1px solid #eee">${i.name} (${i.sizeName || 'عادي'}) × ${i.qty}</td>
+      <td style="padding:6px;border-bottom:1px solid #eee;text-align:left">${money(i.lineTotal)}</td>
+    </tr>
+  `).join('');
+
+  $('receiptPrintArea').innerHTML = `
+    <div style="max-width:380px;margin:0 auto;font-family:'Cairo',sans-serif;direction:rtl">
+      <h2 style="text-align:center;margin-bottom:4px">${state.settings.storeName || 'marasi'}</h2>
+      <p style="text-align:center;font-size:12px;color:#555">إيصال طلب #${o.orderCode || o.id} — الحالة: ${o.status || 'جديد'}</p>
+      <hr style="margin:10px 0">
+      <p style="font-size:12px"><strong>العميل:</strong> ${o.customerName} (${o.customerPhone})</p>
+      <p style="font-size:12px"><strong>العنوان:</strong> ${o.zoneName} — ${o.address}</p>
+      <table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:12px">${rowsHtml}</table>
+      <p style="font-size:12px">المجموع الفرعي: ${money(o.subTotal)}</p>
+      ${o.promoDiscount ? `<p style="font-size:12px">خصم كود: -${money(o.promoDiscount)}</p>` : ''}
+      ${o.loyaltyDiscount ? `<p style="font-size:12px">خصم نقاط: -${money(o.loyaltyDiscount)}</p>` : ''}
+      <p style="font-size:12px">التوصيل: ${o.deliveryFee ? money(o.deliveryFee) : 'مجاني'}</p>
+      <h3 style="margin-top:8px">الإجمالي: ${money(o.grandTotal)}</h3>
+    </div>
+  `;
+  $('receiptPrintArea').style.display = 'block';
+  window.print();
+  setTimeout(() => { $('receiptPrintArea').style.display = 'none'; }, 500);
+}
+
+function parsePipePriceList(rawStr, isAddon = false) {
+  const parts = String(rawStr || '').split(',').map(s => s.trim()).filter(Boolean);
+  return parts.map(part => {
+    const [label, val] = part.split(':').map(x => x.trim());
+    const num = Math.max(0, Number(String(val || '0').replace(/^\+/, '')) || 0);
+    return isAddon ? { name: label, price: num } : { name: label, extraPrice: num };
+  }).filter(x => x.name);
+}
+
+function formatPipePriceList(arr = [], isAddon = false) {
+  return (arr || []).map(x => `${x.name}:${isAddon ? (x.price || 0) : (x.extraPrice || 0)}`).join(', ');
+}
+
+function renderAdminMenu() {
+  const listEl = $('adminMenuList');
+  listEl.innerHTML = state.menu.map(m => {
+    const isAvail = m.available !== false;
+    return `
+      <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-[#ececec] bg-white flex-wrap">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="${m.img || FALLBACK_FOOD_IMG}" alt="${m.name}" class="w-12 h-12 rounded-xl object-cover flex-shrink-0" onerror="this.src='${FALLBACK_FOOD_IMG}'">
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm truncate">${m.name} <span class="text-xs font-normal text-gray-500">(${m.cat})</span></div>
+            <div class="text-xs text-[#ff5a00] font-bold">
+              ${money(m.price)} • ${(m.sizes?.length || 0)} أحجام • ${(m.addons?.length || 0)} إضافات •
+              ${isAvail ? '<span class="text-[#16a34a]">متاح</span>' : '<span class="text-red-600">نافذ</span>'}
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" class="btn sm secondary" data-toggle-avail="${m.id}">${isAvail ? 'نفاد الكمية' : 'توفير الصنف'}</button>
+          <button type="button" class="btn sm secondary" data-edit-menu="${m.id}">✏️ تعديل</button>
+          <button type="button" class="btn sm" style="background:#dc2626" data-del-menu="${m.id}">🗑️ حذف</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAdminZones() {
+  $('adminZonesList').innerHTML = state.zones.map(z => `
+    <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border border-[#ececec] bg-white flex-wrap">
+      <div>
+        <strong class="text-sm">${z.name}</strong>
+        <div class="text-xs text-gray-600">رسوم التوصيل: <strong>${z.fee ? money(z.fee) : 'مجاني'}</strong> • مجاني من: <strong>${money(z.freeFrom)}</strong></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="btn sm secondary" data-select-zone="${z.id}">افتراضي</button>
+        ${state.zones.length > 1 ? `<button type="button" class="btn sm" style="background:#dc2626" data-del-zone="${z.id}">حذف</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAdminPromos() {
+  $('adminPromosList').innerHTML = state.promos.map(p => {
+    const descVal = p.type === 'fixed' ? money(p.value) : `${p.value}%`;
+    return `
+      <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border border-[#ececec] bg-white flex-wrap">
+        <div>
+          <strong class="text-sm text-[#ff5a00]">${p.code}</strong>
+          <div class="text-xs text-gray-600">خصم <strong>${descVal}</strong> • حد أدنى: <strong>${money(p.minOrder || 0)}</strong> • ${p.active !== false ? '<span class="text-[#16a34a] font-bold">نشط</span>' : '<span class="text-gray-400">متوقف</span>'}</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn sm secondary" data-toggle-promo="${p.id}">${p.active !== false ? 'تعطيل' : 'تفعيل'}</button>
+          <button type="button" class="btn sm" style="background:#dc2626" data-del-promo="${p.id}">حذف</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAnalytics() {
+  const nonCancelled = state.orders.filter(o => o.status !== 'ملغي');
+  const completedOrders = state.orders.filter(o => o.status === 'مكتمل');
+  const cancelledOrders = state.orders.filter(o => o.status === 'ملغي');
+
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayRevenue = nonCancelled
+    .filter(o => String(o.createdAt || '').startsWith(todayStr))
+    .reduce((sum, o) => sum + (Number(o.grandTotal) || 0), 0);
+
+  const totalRevenue = nonCancelled.reduce((sum, o) => sum + (Number(o.grandTotal) || 0), 0);
+  const avgOrderVal = nonCancelled.length ? Math.round(totalRevenue / nonCancelled.length) : 0;
+
+  $('analyticsKpis').innerHTML = `
+    <div class="kpi-card">
+      <div class="text-xs text-gray-500 font-bold">إيرادات اليوم</div>
+      <div class="text-lg font-extrabold text-[#ff5a00] mt-1">${money(todayRevenue)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="text-xs text-gray-500 font-bold">إجمالي المبيعات</div>
+      <div class="text-lg font-extrabold text-[#16a34a] mt-1">${money(totalRevenue)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="text-xs text-gray-500 font-bold">متوسط قيمة الطلب</div>
+      <div class="text-lg font-extrabold text-[#2563eb] mt-1">${money(avgOrderVal)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="text-xs text-gray-500 font-bold">مكتمل / ملغي</div>
+      <div class="text-lg font-extrabold mt-1"><span class="text-[#16a34a]">${completedOrders.length}</span> / <span class="text-red-600">${cancelledOrders.length}</span></div>
+    </div>
+  `;
+
+  const itemSalesMap = new Map();
+  for (const ord of nonCancelled) {
+    for (const it of (ord.items || [])) {
+      const prev = itemSalesMap.get(it.name) || { qty: 0, revenue: 0 };
+      prev.qty += Number(it.qty) || 0;
+      prev.revenue += Number(it.lineTotal) || 0;
+      itemSalesMap.set(it.name, prev);
+    }
+  }
+
+  const topItems = Array.from(itemSalesMap.entries())
+    .sort((a, b) => b[1].qty - a[1].qty)
+    .slice(0, 6);
+
+  $('topSellingList').innerHTML = topItems.length
+    ? topItems.map(([name, stat], idx) => `
+        <div class="flex items-center justify-between py-1.5 border-b border-dashed border-gray-200">
+          <span><strong>${idx + 1}. ${name}</strong> <span class="text-xs text-gray-500">(${stat.qty} مرة)</span></span>
+          <strong class="text-[#ff5a00]">${money(stat.revenue)}</strong>
+        </div>
+      `).join('')
+    : `<p class="text-xs text-gray-400">ستظهر الأصناف الأكثر مبيعاً بمجرد تسجيل طلبات</p>`;
+}
+
+function exportOrdersToCsv() {
+  if (!state.orders.length) {
+    return toast('لا توجد طلبات لتصديرها');
+  }
+  const headers = ['رقم الطلب', 'الحالة', 'العميل', 'الموبايل', 'المنطقة', 'العنوان', 'الدفع', 'الإجمالي', 'التاريخ'];
+  const rows = state.orders.map(o => [
+    o.orderCode || o.id,
+    o.status || '',
+    o.customerName || '',
+    o.customerPhone || '',
+    o.zoneName || '',
+    `${o.address || ''} ${o.buildingDetails || ''}`.trim(),
+    o.paymentMethod || '',
+    o.grandTotal || 0,
+    o.createdAt || ''
+  ]);
+  const csvContent = '\uFEFF' + [headers, ...rows]
+    .map(r => r.map(val => `"${String(val).replace(/"/g, '""')}"`).join(','))
+    .join('\n');
+
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `marasi-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('تم تصدير تقرير الطلبات بنجاح 📥');
+}
+
+function renderAdminSettingsForm() {
+  const s = state.settings;
+  $('sStoreName').value = s.storeName || 'marasi';
+  $('sWhatsapp').value = s.whatsappNumber || '';
+  $('sHours').value = s.operatingHours || '';
+  $('sPointsPer100').value = s.pointsPer100 ?? 10;
+  $('sPointValue').value = s.pointValueEgp ?? 0.5;
+  $('sIsOpen').checked = s.isOpen !== false;
+  $('sNewPin').value = '';
+}
+
+function resetMenuForm() {
+  $('editMenuId').value = '';
+  $('menuFormTitle').textContent = '➕ إضافة صنف جديد للمنيو';
+  $('resetMenuFormBtn').style.display = 'none';
+  $('menuItemForm').reset();
+  $('mRate').value = '4.8';
+  $('mSizes').value = 'عادي:0, وسط:+15, كبير:+30';
+  $('mAddons').value = 'جبنة إضافية:+12, صوص إضافي:+10';
+  $('mAvailable').checked = true;
+}
+
+/* =========================================================================
+   8. ربط الأحداث والتفاعلات
+   ========================================================================= */
+const openCart = () => { $('drawer').classList.add('show'); $('overlay').classList.add('show'); };
+const closeCart = () => { $('drawer').classList.remove('show'); $('overlay').classList.remove('show'); };
+const openCheckoutModal = () => {
+  if (state.settings.isOpen === false) {
+    return toast('المطعم مغلق حالياً لاستقبال الطلبات 🔒');
+  }
+  closeCart();
+  renderZonesUI();
+  renderCheckoutTotals();
+  $('checkoutModal').classList.add('show');
+};
+const closeCheckoutModal = () => $('checkoutModal').classList.remove('show');
+const openAdminModal = () => {
+  closeCart();
+  renderAdminAuthView();
+  $('adminModal').classList.add('show');
+};
+const closeAdminModal = () => $('adminModal').classList.remove('show');
+
+document.addEventListener('click', async e => {
+  // فتح نافذة تخصيص الوجبة
+  const custBtn = e.target.closest('[data-open-customize]');
+  if (custBtn) {
+    openCustomizeModal(custBtn.dataset.openCustomize);
+    return;
+  }
+
+  // تقليل سريع لصنف من كارت المنيو
+  const quickDecBtn = e.target.closest('[data-quick-dec]');
+  if (quickDecBtn) {
+    const menuId = quickDecBtn.dataset.quickDec;
+    const idx = state.cartLines.findIndex(l => String(l.menuId) === String(menuId));
+    if (idx > -1) {
+      state.cartLines[idx].qty -= 1;
+      if (state.cartLines[idx].qty <= 0) state.cartLines.splice(idx, 1);
+      renderCart();
+      renderMenu();
+    }
+    return;
+  }
+
+  // زيادة/تقليل سطر مخصص داخل السلة
+  const incLineBtn = e.target.closest('[data-line-inc]');
+  if (incLineBtn) {
+    changeLineQty(incLineBtn.dataset.lineInc, 1);
+    return;
+  }
+  const decLineBtn = e.target.closest('[data-line-dec]');
+  if (decLineBtn) {
+    changeLineQty(decLineBtn.dataset.lineDec, -1);
+    return;
+  }
+
+  // إعادة طلب سابق
+  const reorderBtn = e.target.closest('[data-reorder-id]');
+  if (reorderBtn) {
+    reorderPastOrder(reorderBtn.dataset.reorderId);
+    return;
+  }
+
+  // فلاتر حالة الطلبات في الإدارة
+  const filterBtn = e.target.closest('[data-order-filter]');
+  if (filterBtn) {
+    state.adminOrderFilter = filterBtn.dataset.orderFilter;
+    document.querySelectorAll('[data-order-filter]').forEach(b => {
+      b.classList.toggle('secondary', b.dataset.orderFilter !== state.adminOrderFilter);
+    });
+    renderAdminOrders();
+    return;
+  }
+
+  // طباعة إيصال أو إرسال واتساب من الإدارة
+  const printBtn = e.target.closest('[data-print-order]');
+  if (printBtn) {
+    printOrderReceipt(printBtn.dataset.printOrder);
+    return;
+  }
+
+  const waOrderBtn = e.target.closest('[data-wa-order]');
+  if (waOrderBtn) {
+    const ord = state.orders.find(o => o.id === waOrderBtn.dataset.waOrder);
+    if (ord) {
+      window.open(`https://wa.me/${state.settings.whatsappNumber}?text=${encodeURIComponent(buildOrderMessage(ord))}`, '_blank');
+    }
+    return;
+  }
+
+  // تبديل توفر صنف في المنيو
+  const availBtn = e.target.closest('[data-toggle-avail]');
+  if (availBtn) {
+    const id = availBtn.dataset.toggleAvail;
+    const item = state.menu.find(m => String(m.id) === String(id));
+    if (!item) return;
+    const nextAvail = item.available === false ? true : false;
+    if (firebaseReady && currentUser) {
+      await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'menuItems', id), { available: nextAvail });
+    } else {
+      item.available = nextAvail;
+      renderMenu();
+      renderAdminMenu();
+    }
+    toast(nextAvail ? 'تم توفير الصنف ✅' : 'تم تسجيل نفاد الصنف');
+    return;
+  }
+
+  // تعديل صنف في المنيو
+  const editBtn = e.target.closest('[data-edit-menu]');
+  if (editBtn) {
+    const item = state.menu.find(m => String(m.id) === String(editBtn.dataset.editMenu));
+    if (!item) return;
+    $('editMenuId').value = item.id;
+    $('menuFormTitle').textContent = `✏️ تعديل الصنف: ${item.name}`;
+    $('resetMenuFormBtn').style.display = 'inline-block';
+    $('mName').value = item.name;
+    $('mCat').value = item.cat;
+    $('mPrice').value = item.price;
+    $('mOldPrice').value = item.oldPrice || '';
+    $('mBadge').value = item.badge || '';
+    $('mRate').value = item.rate || 4.8;
+    $('mSizes').value = formatPipePriceList(item.sizes, false);
+    $('mAddons').value = formatPipePriceList(item.addons, true);
+    $('mImg').value = item.img || '';
+    $('mDesc').value = item.desc || '';
+    $('mAvailable').checked = item.available !== false;
+    $('menuItemForm').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
+  // حذف صنف من المنيو
+  const delMenuBtn = e.target.closest('[data-del-menu]');
+  if (delMenuBtn) {
+    const id = delMenuBtn.dataset.delMenu;
+    if (firebaseReady && currentUser) {
+      await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'menuItems', id));
+    } else {
+      state.menu = state.menu.filter(m => String(m.id) !== String(id));
+      renderMenu();
+      renderAdminMenu();
+    }
+    toast('تم حذف الصنف');
+    return;
+  }
+
+  // المناطق والأكواد
+  const selZoneBtn = e.target.closest('[data-select-zone]');
+  if (selZoneBtn) {
+    state.selectedZoneId = selZoneBtn.dataset.selectZone;
+    saveLocalPrefs();
+    renderZonesUI();
+    renderCart();
+    toast('تم تعيين المنطقة الافتراضية 📍');
+    return;
+  }
+
+  const delZoneBtn = e.target.closest('[data-del-zone]');
+  if (delZoneBtn) {
+    const id = delZoneBtn.dataset.delZone;
+    if (firebaseReady && currentUser) {
+      await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'deliveryZones', id));
+    } else {
+      state.zones = state.zones.filter(z => z.id !== id);
+      renderZonesUI();
+      renderAdminZones();
+    }
+    toast('تم حذف المنطقة');
+    return;
+  }
+
+  const togPromoBtn = e.target.closest('[data-toggle-promo]');
+  if (togPromoBtn) {
+    const id = togPromoBtn.dataset.togglePromo;
+    const p = state.promos.find(x => x.id === id);
+    if (!p) return;
+    const nextActive = p.active === false ? true : false;
+    if (firebaseReady && currentUser) {
+      await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'promoCodes', id), { active: nextActive });
+    } else {
+      p.active = nextActive;
+      renderAdminPromos();
+    }
+    toast('تم تحديث حالة الكود');
+    return;
+  }
+
+  const delPromoBtn = e.target.closest('[data-del-promo]');
+  if (delPromoBtn) {
+    const id = delPromoBtn.dataset.delPromo;
+    if (firebaseReady && currentUser) {
+      await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'promoCodes', id));
+    } else {
+      state.promos = state.promos.filter(x => x.id !== id);
+      renderAdminPromos();
+    }
+    toast('تم حذف الكود');
+  }
+});
+
+document.addEventListener('change', async e => {
+  if (e.target.matches('input[name="custSize"], input[name="custAddon"]')) {
+    updateCustomizedPricePreview();
+    return;
+  }
+
+  const statusSel = e.target.closest('[data-order-status]');
+  if (statusSel) {
+    const orderId = statusSel.dataset.orderStatus;
+    const nextStatus = statusSel.value;
+    let cancelReason = '';
+
+    if (nextStatus === 'ملغي') {
+      cancelReason = window.prompt('اكتب سبب الإلغاء (اختياري):', 'نفاد أحد الأصناف أو تعذر التوصيل') || 'ملغي من الإدارة';
+    }
+
+    if (firebaseReady && currentUser) {
+      await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId), {
+        status: nextStatus,
+        cancelReason,
+        updatedAt: new Date().toISOString()
+      });
+    } else {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (ord) {
+        ord.status = nextStatus;
+        ord.cancelReason = cancelReason;
+      }
+      renderLiveOrderTracker();
+      renderMyOrdersModal();
+      renderAdminOrders();
+      renderAnalytics();
+    }
+    toast(`تم تحديث حالة الطلب إلى "${nextStatus}"`);
+  }
+});
+
+$('addCustomizedToCartBtn').addEventListener('click', addCustomizedToCart);
+$('closeCustomizeModal').addEventListener('click', () => { $('customizeModal').classList.remove('show'); });
+$('customizeBackdrop').addEventListener('click', () => { $('customizeModal').classList.remove('show'); });
+
+$('adminOrderSearch').addEventListener('input', e => {
+  state.adminOrderSearch = e.target.value;
+  renderAdminOrders();
+});
+
+$('toggleSoundAlertBtn').addEventListener('click', () => {
+  soundAlertEnabled = !soundAlertEnabled;
+  $('toggleSoundAlertBtn').textContent = soundAlertEnabled ? '🔔 تنبيه الصوت: مفعل' : '🔕 تنبيه الصوت: صامت';
+  toast(soundAlertEnabled ? 'تم تفعيل تنبيه الصوت للطلبات الجديدة' : 'تم كتم تنبيه الصوت');
+});
+
+$('exportOrdersCsvBtn').addEventListener('click', exportOrdersToCsv);
+
+$('useLoyaltyCheckbox').addEventListener('change', e => {
+  state.useLoyaltyPoints = e.target.checked;
+  renderCart();
+});
+
+$('lookupPhoneBtn').addEventListener('click', () => {
+  state.lookupPhone = $('lookupPhoneInput').value.trim();
+  saveLocalPrefs();
+  renderMyOrdersModal();
+});
+
+$('openLoyaltyOrdersBtn').addEventListener('click', () => {
+  renderMyOrdersModal();
+  $('myOrdersModal').classList.add('show');
+});
+
+// التصنيفات والبحث
+document.querySelectorAll('.cat').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    state.activeCat = btn.dataset.cat;
+    $('menuTitle').textContent = state.activeCat === 'all' ? '🔥 قائمة الطعام' : btn.textContent.trim();
+    renderMenu();
+  });
+});
+
+$('searchInput').addEventListener('input', e => {
+  state.searchQuery = e.target.value;
+  renderMenu();
+});
+
+$('drawerZoneSelect').addEventListener('change', e => {
+  state.selectedZoneId = e.target.value;
+  renderZonesUI();
+  renderCart();
+});
+
+$('cZone').addEventListener('change', e => {
+  state.selectedZoneId = e.target.value;
+  renderZonesUI();
+  renderCart();
+});
+
+$('zonePickerBtn').addEventListener('click', () => {
+  openCart();
+  $('drawerZoneSelect').focus();
+});
+
+$('detectGpsBtn').addEventListener('click', () => {
+  if (!navigator.geolocation) {
+    return toast('متصفحك لا يدعم تحديد الموقع التلقائي');
+  }
+  toast('جاري تحديد موقعك... 📡');
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      state.detectedCoords = {
+        lat: pos.coords.latitude.toFixed(6),
+        lng: pos.coords.longitude.toFixed(6)
+      };
+      const coordNote = `إحداثيات GPS: ${state.detectedCoords.lat}, ${state.detectedCoords.lng}`;
+      if (!$('cAddress').value.includes('إحداثيات GPS')) {
+        $('cAddress').value = $('cAddress').value.trim()
+          ? `${$('cAddress').value.trim()} (${coordNote})`
+          : coordNote;
+      }
+      toast('تم إرفاق إحداثيات موقعك بنجاح 📍');
+    },
+    () => toast('تعذر الوصول للموقع، يمكنك كتابة العنوان يدوياً')
+  );
+});
+
+$('applyPromo').addEventListener('click', () => {
+  const codeInput = $('cPromo').value.trim().toUpperCase();
+  const promoObj = findPromo(codeInput);
+  const totals = calculateOrderTotals({ promoCode: codeInput });
+
+  if (!promoObj) {
+    state.appliedPromoCode = '';
+    $('promoFeedback').className = 'text-xs mt-1 font-bold text-red-600';
+    $('promoFeedback').textContent = 'كود الخصم غير صالح أو متوقف';
+    renderCheckoutTotals();
+    return toast('الكود غير صحيح ❌');
+  }
+
+  if (totals.subTotal < (Number(promoObj.minOrder) || 0)) {
+    state.appliedPromoCode = '';
+    $('promoFeedback').className = 'text-xs mt-1 font-bold text-amber-600';
+    $('promoFeedback').textContent = `الحد الأدنى لتطبيق الكود هو ${money(promoObj.minOrder)}`;
+    renderCheckoutTotals();
+    return toast(`الحد الأدنى للطلب ${money(promoObj.minOrder)}`);
+  }
+
+  state.appliedPromoCode = promoObj.code;
+  const labelVal = promoObj.type === 'fixed' ? money(promoObj.value) : `${promoObj.value}%`;
+  $('promoFeedback').className = 'text-xs mt-1 font-bold text-[#16a34a]';
+  $('promoFeedback').textContent = `تم تطبيق خصم ${labelVal} باستخدام ${promoObj.code} 🎉`;
+  renderCart();
+  toast('تم تطبيق كود الخصم بنجاح 🎉');
+});
+
+$('confirmDbOrderBtn').addEventListener('click', () => submitOrder({ openWhatsappAfter: false }));
+$('sendWhatsappDirectBtn').addEventListener('click', () => submitOrder({ openWhatsappAfter: true }));
+
+$('cartBtn').addEventListener('click', openCart);
+$('navCart').addEventListener('click', openCart);
+$('closeCart').addEventListener('click', closeCart);
+$('overlay').addEventListener('click', closeCart);
+$('checkoutBtn').addEventListener('click', openCheckoutModal);
+$('closeCheckoutModal').addEventListener('click', closeCheckoutModal);
+$('checkoutBackdrop').addEventListener('click', closeCheckoutModal);
+
+$('openMyOrdersBtn').addEventListener('click', () => {
+  renderMyOrdersModal();
+  $('myOrdersModal').classList.add('show');
+});
+$('closeMyOrdersModal').addEventListener('click', () => $('myOrdersModal').classList.remove('show'));
+$('myOrdersBackdrop').addEventListener('click', () => $('myOrdersModal').classList.remove('show'));
+
+$('openAdminBtn').addEventListener('click', openAdminModal);
+$('navAdmin').addEventListener('click', openAdminModal);
+$('closeAdminModal').addEventListener('click', closeAdminModal);
+$('adminBackdrop').addEventListener('click', closeAdminModal);
+
+$('adminLoginSubmitBtn').addEventListener('click', () => {
+  const pin = $('adminPinInput').value.trim();
+  if (pin === getEffectiveAdminPin()) {
+    state.adminUnlocked = true;
+    renderAdminAuthView();
+    toast('مرحباً بك في لوحة إدارة المطعم 👋');
+  } else {
+    toast('رمز PIN غير صحيح ❌');
+  }
+});
+
+$('adminLockBtn').addEventListener('click', () => {
+  state.adminUnlocked = false;
+  renderAdminAuthView();
+  toast('تم قفل لوحة الإدارة');
+});
+
+document.querySelectorAll('.admin-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.dataset.tab;
+    document.querySelectorAll('.admin-panel').forEach(panel => {
+      panel.style.display = panel.id === `adminTab-${target}` ? 'block' : 'none';
+    });
+  });
+});
+
+$('resetMenuFormBtn').addEventListener('click', resetMenuForm);
+
+$('menuItemForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const editId = $('editMenuId').value.trim();
+  const parsedSizes = parsePipePriceList($('mSizes').value, false);
+  const parsedAddons = parsePipePriceList($('mAddons').value, true);
+
+  const itemData = {
+    name: $('mName').value.trim(),
+    cat: $('mCat').value,
+    price: Math.max(1, Number($('mPrice').value) || 0),
+    oldPrice: Math.max(0, Number($('mOldPrice').value) || 0),
+    badge: $('mBadge').value.trim(),
+    rate: Math.min(5, Math.max(1, Number($('mRate').value) || 4.8)),
+    sizes: parsedSizes.length ? parsedSizes : DEFAULT_SIZES,
+    addons: parsedAddons,
+    img: $('mImg').value.trim() || FALLBACK_FOOD_IMG,
+    desc: $('mDesc').value.trim(),
+    available: $('mAvailable').checked
+  };
+
+  if (!itemData.name || !itemData.desc) {
+    return toast('يرجى إدخال اسم الصنف والوصف');
+  }
+
+  if (firebaseReady && currentUser) {
+    if (editId) {
+      await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'menuItems', editId), itemData);
+      toast('تم تحديث الصنف بنجاح ✅');
+    } else {
+      const newId = 'item-' + Date.now();
+      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'menuItems', newId), { id: newId, ...itemData });
+      toast('تم إضافة الصنف الجديد ✅');
+    }
+  } else {
+    if (editId) {
+      state.menu = state.menu.map(m => String(m.id) === editId ? { ...m, ...itemData } : m);
+      toast('تم تحديث الصنف محلياً ✅');
+    } else {
+      state.menu.unshift({ id: 'item-' + Date.now(), ...itemData });
+      toast('تم إضافة الصنف محلياً ✅');
+    }
+    renderMenu();
+    renderAdminMenu();
+  }
+
+  resetMenuForm();
+});
+
+$('zoneForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const zoneData = {
+    name: $('zName').value.trim(),
+    fee: Math.max(0, Number($('zFee').value) || 0),
+    freeFrom: Math.max(0, Number($('zFreeFrom').value) || 0)
+  };
+  if (!zoneData.name) return;
+
+  const id = 'zone-' + Date.now();
+  if (firebaseReady && currentUser) {
+    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'deliveryZones', id), { id, ...zoneData });
+  } else {
+    state.zones.push({ id, ...zoneData });
+    renderZonesUI();
+    renderAdminZones();
+  }
+  $('zoneForm').reset();
+  toast('تمت إضافة منطقة التوصيل 📍');
+});
+
+$('promoForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('pCode').value.trim().toUpperCase();
+  const type = $('pType').value;
+  const value = Math.max(1, Number($('pValue').value) || 10);
+  const minOrder = Math.max(0, Number($('pMinOrder').value) || 0);
+  if (!code) return;
+
+  const id = 'promo-' + code.toLowerCase().replace(/[^a-z0-9]/g, '') + '-' + Date.now();
+  const promoObj = { id, code, type, value, minOrder, active: true };
+
+  if (firebaseReady && currentUser) {
+    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'promoCodes', id), promoObj);
+  } else {
+    state.promos.push(promoObj);
+    renderAdminPromos();
+  }
+  $('promoForm').reset();
+  toast(`تم حفظ كود الخصم ${code} 🎟️`);
+});
+
+$('settingsForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const nextPinInput = $('sNewPin').value.trim();
+  const nextSettings = {
+    storeName: $('sStoreName').value.trim() || 'marasi',
+    whatsappNumber: $('sWhatsapp').value.trim() || DEFAULT_SETTINGS.whatsappNumber,
+    operatingHours: $('sHours').value.trim() || DEFAULT_SETTINGS.operatingHours,
+    isOpen: $('sIsOpen').checked,
+    pointsPer100: Math.max(0, Number($('sPointsPer100').value) || 0),
+    pointValueEgp: Math.max(0, Number($('sPointValue').value) || 0),
+    adminPin: nextPinInput ? nextPinInput : getEffectiveAdminPin()
+  };
+
+  state.settings = nextSettings;
+  if (firebaseReady && currentUser) {
+    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main'), nextSettings);
+  }
+  applyStoreSettingsToUI();
+  renderCart();
+  renderAdminSettingsForm();
+  toast('تم حفظ إعدادات المطعم بنجاح 🛠️');
+});
+
+/* =========================================================================
+   9. التشغيل الأولي
+   ========================================================================= */
+resetMenuForm();
+applyStoreSettingsToUI();
+renderZonesUI();
+renderMenu();
+renderCart();
+initFirebase();
+</script>
+</body>
+</html>
